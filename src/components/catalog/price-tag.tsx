@@ -13,7 +13,7 @@ export function PriceTag({
 }) {
   if (amount == null || !currencyCode) {
     return (
-      <span className={cn(className, "font-normal italic text-gray-400")}>
+      <span className={cn(className, "font-normal italic text-zinc-600")}>
         Consultar precio
       </span>
     );

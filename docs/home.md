@@ -5,9 +5,9 @@
 La ruta `src/app/(public)/page.tsx` compone las secciones. Los componentes y los estilos de patrones, animaciones y carruseles viven en `src/components/home/`. El header compartido vive en `src/components/layout/`.
 
 - `home.css`: estilos exclusivos de la home, importados desde su ruta.
-- `globals.css`: tokens de Tailwind y estilos base. Los colores azules del bloque de metodología están centralizados como `tbs-blue-100`, `tbs-blue-200` y `tbs-blue-600`.
+- `globals.css`: tokens de Tailwind y estilos base. La paleta y las reglas visuales están en `docs/sistema-visual.md`.
 - `HomeButton`: variantes visuales compartidas; acepta `href` para navegación o propiedades nativas de botón. El estado deshabilitado se decide en cada uso.
-- `SectionBadge`: variantes magenta, verde y azul. La variante azul conserva las medidas y tipografía de metodología.
+- `SectionBadge`: etiqueta de sección en mayúsculas magenta, sin píldora.
 - `LearningCard`: estructura común de las tarjetas, con ancho de texto configurable y contenido opcional.
 - `public/home/`: assets locales. Conservar los SVG originales; no sustituirlos por emojis ni reinterpretaciones.
 

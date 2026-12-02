@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Etiqueta } from "@/app/(public)/products/pack-premium/_components/elementos";
 import { LlamadaSection } from "@/app/(public)/products/pack-premium/_components/inscripcion-section";
 import packStyles from "@/app/(public)/products/pack-premium/_components/pack-premium.module.css";
 import { AppFooterSection } from "@/components/home/app-footer-section";
@@ -11,7 +10,7 @@ import { CuentaAtras } from "./cuenta-atras";
 import styles from "./descuento.module.css";
 
 export type OpcionDescuento = {
-  /** Dos líneas del título; `enfasis` marca la que va en Playfair azul. */
+  /** Dos líneas del título; `enfasis` marca la que va en Playfair cursiva. */
   titulo: [string, string];
   enfasis?: 0 | 1;
   /** Nombre para lectores de pantalla en el botón de inscripción. */
@@ -64,10 +63,10 @@ function Cabecera() {
 
 function Hero({ titulo, finOferta }: Pick<LandingDescuento, "titulo" | "finOferta">) {
   return (
-    <section className={`tbs-grid-dark ${styles.hero}`}>
+    <section className={styles.hero}>
       <div className={`${styles.contenedor} ${styles.heroGrid}`}>
         <div>
-          <SectionBadge tone="green">Exclusivo por tiempo limitado</SectionBadge>
+          <SectionBadge>Exclusivo por tiempo limitado</SectionBadge>
           <h1 className={styles.titulo}>
             {titulo.map((linea) => (
               <span key={linea}>{linea} </span>
@@ -183,9 +182,9 @@ function Comparativa({
   );
 
   return (
-    <section className={`tbs-grid-light ${styles.comparativa}`} id="inscripcion">
+    <section className={styles.comparativa} id="inscripcion">
       <div className={styles.contenedor}>
-        <Etiqueta>{etiquetaComparativa}</Etiqueta>
+        <SectionBadge>{etiquetaComparativa}</SectionBadge>
         <h2 className={styles.tituloComparativa}>{tituloComparativa}</h2>
 
         <div className={styles.opciones}>
@@ -258,7 +257,7 @@ export function DescuentoLanding({ landing }: { landing: LandingDescuento }) {
           producto={landing.llamada.producto}
         />
       </main>
-      <div className="tbs-grid-dark">
+      <div className={styles.pie}>
         <AppFooterSection showAppPromo={false} />
       </div>
     </div>

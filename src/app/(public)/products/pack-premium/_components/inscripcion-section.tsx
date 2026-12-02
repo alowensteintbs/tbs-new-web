@@ -19,7 +19,7 @@ export function LlamadaSection({
     <section className={`tbs-grid-dark ${styles.llamada}`} id="llamada">
       <div className={styles.contenedor}>
         <div>
-          <Etiqueta tono="rosa">Reserva una llamada</Etiqueta>
+          <Etiqueta>Reserva una llamada</Etiqueta>
           <h2 className={styles.tituloSeccion}>
             Te mostramos la formación en vivo y antes de comprarla.
           </h2>
@@ -42,11 +42,11 @@ export function LlamadaSection({
 
 export function InscripcionSection() {
   return (
-    <section className={`tbs-grid-blue ${styles.inscripcion}`} id="inscripcion">
+    <section className={`${styles.inscripcion}`} id="inscripcion">
       <div className={styles.contenedor}>
         <div className={styles.opcionesInscripcion}>
           <div>
-            <Etiqueta tono="blanco">Empieza cuando quieras</Etiqueta>
+            <Etiqueta>Empieza cuando quieras</Etiqueta>
             <TituloPack />
           </div>
           <div className={styles.precios}>
@@ -64,7 +64,7 @@ export function InscripcionSection() {
                   ))}
                 </div>
                 <strong>{opcion.precio}</strong>
-                <BotonPack href="#informacion" tono="verde">
+                <BotonPack href="#informacion">
                   Inscribirme hoy
                 </BotonPack>
               </article>

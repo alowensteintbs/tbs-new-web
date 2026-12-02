@@ -52,7 +52,7 @@ export default async function CheckoutPage({
 
   return (
     <main className={styles.page}>
-      <section className={`tbs-grid-light ${styles.main}`}>
+      <section className={styles.main}>
         <CheckoutHeader />
         <div className={styles.content}>
           {unavailableMessage || !price ? (

@@ -1,16 +1,10 @@
 .seccion {
   width: 100%;
   padding: 120px 24px;
-  border-radius: 36px 36px 0 0;
-  color: #1f1e23;
+  border-radius: 20px 20px 0 0;
+  color: var(--pack-tinta);
   font-family: var(--font-tbs-raleway), sans-serif;
-  background-color: #ffbe0a;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M82 90h16M90 82v16' fill='none' stroke='%231f1e23' stroke-opacity='.10' stroke-width='2'/%3E%3C/svg%3E"),
-    linear-gradient(rgb(31 30 35 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(31 30 35 / 4%) 1px, transparent 1px);
-  background-position: 18px 78px, 18px 33px, 18px 33px;
-  background-size: 180px 180px, 45px 45px, 45px 45px;
+  background-color: var(--pack-zinc-100);
 }
 
 .contenido {
@@ -24,7 +18,7 @@
   justify-content: space-between;
   gap: 40px;
   padding-bottom: 27px;
-  border-bottom: 2px solid rgb(31 30 35 / 45%);
+  border-bottom: 1px solid var(--pack-linea-clara);
 }
 
 .cabecera h2 {
@@ -70,7 +64,7 @@
   .seccion,
   .seccion[data-variante="universitaria"] {
     padding: 54px 24px 64px;
-    border-radius: 28px 28px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 
   .cabecera {

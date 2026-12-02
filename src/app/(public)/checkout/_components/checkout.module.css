@@ -8,9 +8,8 @@
 .main {
   position: relative;
   z-index: 1;
-  border-radius: 0 0 36px 36px;
   padding: 200px 40px 120px;
-  box-shadow: 0 24px 9.2px rgb(0 0 0 / 80%);
+  background: #f4f4f5;
 }
 
 .content {
@@ -29,24 +28,19 @@
   transform: translateX(-50%);
   align-items: center;
   justify-content: space-between;
-  border-radius: 26px;
+  border-radius: 16px;
   background: #121214;
-  padding: 12px 12px 12px 24px;
-  box-shadow: 0 8px 4px rgb(18 18 20 / 50%);
+  padding: 12px 24px;
 }
 
 .headerBadge {
   display: inline-flex;
-  height: 30px;
   align-items: center;
-  border: 1px solid #ff0a54;
-  border-radius: 40px;
-  background: rgb(232 9 76 / 12%);
-  padding: 6px 12px;
   color: #ff0a54;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   line-height: 14px;
   text-transform: uppercase;
 }
@@ -62,9 +56,9 @@
   gap: 16px;
   margin: 0;
   padding: 24px;
-  border: 2px dashed #0fcc74;
-  border-radius: 24px;
-  background: #f0f0f0;
+  border: 1px solid #1f1e23;
+  border-radius: 16px;
+  background: #fff;
 }
 
 .offers legend {
@@ -84,7 +78,7 @@
   width: 20px;
   height: 20px;
   margin-top: 4px;
-  accent-color: #0fcc74;
+  accent-color: #ff0a54;
 }
 
 .offer > span {
@@ -96,28 +90,27 @@
 
 .summary,
 .panel {
-  border-radius: 30px;
-  background: #f0f0f0;
-  box-shadow: 0 11px 12.5px rgb(0 0 0 / 25%);
-  backdrop-filter: blur(2px);
+  border: 1px solid rgb(31 30 35 / 10%);
+  border-radius: 16px;
+  background: #fff;
 }
 
 .summary {
   display: flex;
   flex-direction: column;
   gap: 42px;
-  border: 6px solid rgb(255 255 255 / 10%);
-  padding: 22px;
+  padding: 24px;
 }
 
 .summaryHeading {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #0fcc74;
+  color: #1f1e23;
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 42px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -156,24 +149,24 @@
 .summaryDivider {
   height: 2px;
   border: 0;
-  background: #e1e1e1;
+  background: #e4e4e7;
 }
 
 .summaryDetails {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: #56595c;
+  color: #52525b;
   font-size: 14px;
   font-weight: 700;
 }
 
 .summaryDiscount {
-  color: #8f949a;
+  color: #71717a;
 }
 
 .summaryTotal {
-  color: #0fcc74;
+  color: #1f1e23;
   font-size: 22px;
 }
 
@@ -188,7 +181,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 22px;
+  padding: 24px;
 }
 
 .panelHeading {
@@ -207,7 +200,7 @@
   height: 24px;
   flex: none;
   border-radius: 3px;
-  background: #0fcc74;
+  background: #ff0a54;
   content: "";
 }
 
@@ -233,7 +226,7 @@
 
 .quoteUpdating {
   margin-top: 7px;
-  color: #56595c;
+  color: #52525b;
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -252,8 +245,8 @@
 .select {
   width: 100%;
   height: 44px;
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: 8px;
+  border: 1px solid #d4d4d8;
+  border-radius: 12px;
   outline: none;
   background: #fff;
   padding: 12px 16px;
@@ -262,17 +255,18 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 18px;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .input::placeholder {
-  color: #888;
+  color: #71717a;
 }
 
-.input:focus,
-.select:focus {
-  border-color: #0fcc74;
-  box-shadow: 0 0 0 2px rgb(15 204 116 / 18%);
+.input:focus-visible,
+.select:focus-visible {
+  border-color: #1f1e23;
+  outline: 2px solid #ff0a54;
+  outline-offset: 2px;
 }
 
 .phone {
@@ -284,9 +278,9 @@
   height: 44px;
   flex: none;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 20%);
+  border: 1px solid #d4d4d8;
   border-right: 0;
-  border-radius: 8px 0 0 8px;
+  border-radius: 12px 0 0 12px;
   background: #fff;
   padding: 0 12px;
   font-family: var(--font-tbs-raleway), sans-serif;
@@ -294,7 +288,7 @@
 }
 
 .phone .input {
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 12px 12px 0;
 }
 
 .selectWrap {
@@ -335,10 +329,27 @@
   border: 0;
   background: transparent;
   padding: 0;
-  color: #0fcc74;
+  color: #1f1e23;
   font-size: 14px;
   font-weight: 700;
   text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #ff0a54;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.couponToggle:focus-visible,
+.couponButton:focus-visible,
+.submit:focus-visible,
+.paymentPrimaryAction:focus-visible,
+.paymentSecondaryAction:focus-visible,
+.radio:focus-visible,
+.privacy a:focus-visible,
+.terms a:focus-visible,
+.help a:focus-visible {
+  outline: 2px solid #ff0a54;
+  outline-offset: 4px;
 }
 
 .couponFields {
@@ -351,11 +362,11 @@
   height: 44px;
   flex: none;
   cursor: pointer;
-  border: 1px solid #0fcc74;
-  border-radius: 8px;
+  border: 1px solid #1f1e23;
+  border-radius: 12px;
   background: #fff;
   padding: 0 16px;
-  color: #075e35;
+  color: #1f1e23;
   font-size: 14px;
   font-weight: 700;
 }
@@ -387,7 +398,7 @@
   align-items: center;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: #fff;
+  background: #f4f4f5;
   padding: 16px;
   font-family: var(--font-space-grotesk), sans-serif;
   transition: border-color 160ms ease, background-color 160ms ease;
@@ -395,8 +406,8 @@
 
 .gatewaySelected {
   min-height: 109px;
-  border-color: #0fcc74;
-  background: rgb(15 204 116 / 7%);
+  border-color: #1f1e23;
+  background: #fff;
 }
 
 .radio {
@@ -406,7 +417,7 @@
   appearance: none;
   cursor: pointer;
   place-items: center;
-  border: 2px solid #d2d2d2;
+  border: 2px solid #a1a1aa;
   border-radius: 50%;
   background: #fff;
 }
@@ -416,13 +427,13 @@
   height: 10px;
   transform: scale(0);
   border-radius: 50%;
-  background: #0fcc74;
+  background: #ff0a54;
   content: "";
   transition: transform 120ms ease;
 }
 
 .radio:checked {
-  border-color: #0fcc74;
+  border-color: #ff0a54;
 }
 
 .radio:checked::after {
@@ -442,7 +453,7 @@
 
 .gatewayDescription {
   display: block;
-  color: #56595c;
+  color: #52525b;
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 13px;
   line-height: 18px;
@@ -454,7 +465,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: #0fcc74;
+  color: #1f1e23;
   font-size: 14px;
   font-weight: 700;
 }
@@ -466,10 +477,10 @@
 }
 
 .sequraBadge {
-  border-radius: 5px;
-  background: #0fcc74;
+  border-radius: 6px;
+  background: #1f1e23;
   padding: 4px 12px;
-  color: #101f18;
+  color: #fff;
   font-size: 11px;
   font-weight: 700;
 }
@@ -484,7 +495,7 @@
 
 .privacy {
   margin-top: 16px;
-  color: #56595c;
+  color: #52525b;
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 13px;
   line-height: 18px;
@@ -503,7 +514,7 @@
   align-items: flex-start;
   gap: 12px;
   margin-top: 14px;
-  color: #56595c;
+  color: #52525b;
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 13px;
   line-height: 18px;
@@ -514,7 +525,7 @@
   height: 18px;
   flex: none;
   margin-top: 0;
-  accent-color: #0fcc74;
+  accent-color: #ff0a54;
 }
 
 .submit {
@@ -533,7 +544,7 @@
 }
 
 .submit:hover {
-  background: #e8094c;
+  background: #e0003f;
 }
 
 .submit:active {
@@ -555,18 +566,17 @@
 
 .help {
   margin-top: 14px;
-  color: #6f7377;
+  color: #71717a;
   font-family: var(--font-tbs-raleway), sans-serif;
-  font-size: 10px;
-  line-height: 12px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .unavailable {
-  border: 6px solid rgb(255 255 255 / 10%);
-  border-radius: 30px;
-  background: #f0f0f0;
+  border: 1px solid rgb(31 30 35 / 10%);
+  border-radius: 16px;
+  background: #fff;
   padding: 48px;
-  box-shadow: 0 11px 12.5px rgb(0 0 0 / 25%);
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 16px;
   text-align: center;
@@ -588,11 +598,10 @@
   width: min(100%, 760px);
   max-height: calc(100vh - 48px);
   overflow-y: auto;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 28px;
-  background: #f0f0f0;
+  border: 1px solid rgb(31 30 35 / 10%);
+  border-radius: 16px;
+  background: #fff;
   padding: 28px;
-  box-shadow: 0 28px 80px rgb(0 0 0 / 42%);
 }
 
 .paymentModalHeader {
@@ -605,7 +614,7 @@
 
 .paymentEyebrow {
   margin: 0 0 6px;
-  color: #6f7377;
+  color: #71717a;
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -613,7 +622,7 @@
 
 .paymentModalHeader h2 {
   margin: 0;
-  color: #242429;
+  color: #1f1e23;
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 28px;
   line-height: 1.1;
@@ -622,7 +631,7 @@
 .paymentModalHeader p:not(.paymentEyebrow) {
   max-width: 520px;
   margin: 8px 0 0;
-  color: #56595d;
+  color: #52525b;
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 15px;
   line-height: 1.4;
@@ -631,9 +640,9 @@
 .paymentSecure {
   flex: 0 0 auto;
   border-radius: 999px;
-  background: #0cce7a;
+  background: #1f1e23;
   padding: 7px 11px;
-  color: #102d20;
+  color: #fff;
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -663,14 +672,14 @@
 }
 
 .paymentPrimaryAction:hover {
-  background: #e8094c;
+  background: #e0003f;
 }
 
 .paymentSecondaryAction {
   width: 100%;
-  border: 1px solid #b9bcc0;
+  border: 1px solid #d4d4d8;
   background: transparent;
-  color: #242429;
+  color: #1f1e23;
   cursor: pointer;
 }
 
@@ -692,15 +701,13 @@
 @media (max-width: 56rem) {
   .main {
     padding: 128px 16px 64px;
-    border-radius: 0 0 28px 28px;
   }
 
   .header {
     top: 24px;
     width: calc(100% - 32px);
     height: 58px;
-    border-radius: 22px;
-    padding-left: 18px;
+    padding-inline: 18px;
   }
 
   .headerBadge {
@@ -709,11 +716,6 @@
 
   .form {
     gap: 24px;
-  }
-
-  .summary,
-  .panel {
-    border-radius: 22px;
   }
 
   .summary {
@@ -753,7 +755,6 @@
 
   .paymentModal {
     max-height: calc(100vh - 24px);
-    border-radius: 24px;
     padding: 20px;
   }
 

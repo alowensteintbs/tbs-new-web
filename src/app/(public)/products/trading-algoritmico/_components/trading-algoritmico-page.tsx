@@ -19,7 +19,7 @@ export function TradingAlgoritmicoPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={`${packStyles.pagina} ${styles.iconosRazones}`}>
       <SiteHeader />
       <main>
         <HeroTradingAlgoritmico />

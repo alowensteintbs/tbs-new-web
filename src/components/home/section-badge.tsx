@@ -1,23 +1,17 @@
 import { cn } from "@/lib/utils";
 
+/** Etiqueta de sección: texto en mayúsculas magenta, sin píldora (docs/sistema-visual.md). */
 export function SectionBadge({
   children,
-  tone = "magenta",
   className,
 }: {
   children: React.ReactNode;
-  tone?: "magenta" | "green" | "blue";
   className?: string;
 }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center max-w-full text-center font-mono text-[clamp(9px,3.05vw,12px)] font-semibold uppercase",
-        tone === "magenta"
-          ? "font-space font-bold leading-[14px] tracking-[0.16em] text-tbs-magenta"
-          : tone === "blue"
-            ? "h-7 shrink-0 rounded-full border border-tbs-blue-100 bg-tbs-blue-100/20 px-3 text-[12px] font-extrabold leading-4 tracking-[0.72px] text-tbs-blue-100 uppercase"
-            : "rounded-lg border border-tbs-green-200 bg-[rgba(17,224,127,0.2)] px-2 py-1 font-bold leading-4 tracking-[0.72px] text-tbs-green-200",
+        "inline-flex max-w-full items-center justify-center text-center font-space text-[clamp(9px,3.05vw,12px)] font-bold uppercase leading-[14px] tracking-[0.16em] text-tbs-magenta",
         className
       )}
     >

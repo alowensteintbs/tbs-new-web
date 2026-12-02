@@ -11,7 +11,6 @@ import {
   InscripcionEfa,
   ProgramaEfa,
 } from "./efa-sections";
-import styles from "./efa.module.css";
 
 export function EfaPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function EfaPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroEfa />

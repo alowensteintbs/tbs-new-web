@@ -11,7 +11,6 @@ import {
   InscripcionAcciones,
   ProgramaAcciones,
 } from "./acciones-sections";
-import styles from "./acciones.module.css";
 
 export function AccionesPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function AccionesPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroAcciones />

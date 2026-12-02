@@ -38,8 +38,8 @@ export function HeroEfa() {
         <div className={tradingStyles.hero}>
           <div>
             <div className={styles.etiquetasHero}>
-              <Etiqueta tono="lima">Plazas abiertas</Etiqueta>
-              <Etiqueta tono="lima">Convocatoria examen · 30 septiembre 2026</Etiqueta>
+              <Etiqueta>Plazas abiertas</Etiqueta>
+              <Etiqueta>Convocatoria examen · 30 septiembre 2026</Etiqueta>
             </div>
             <TituloEfa principal />
             <FormatoCurso />
@@ -56,7 +56,7 @@ export function HeroEfa() {
             </div>
             <div className={packStyles.accionesResumen}>
               <BotonPack href="#inscripcion">Inscribirme ahora</BotonPack>
-              <BotonPack href="#informacion" tono="cristal">Solicitar información</BotonPack>
+              <BotonPack href="#informacion" tono="borde">Solicitar información</BotonPack>
             </div>
           </aside>
         </div>
@@ -64,7 +64,7 @@ export function HeroEfa() {
       </div>
       <VideoShowcase showPartners={false} poster="/products/pack-premium/presentacion.png" className={`${packStyles.video} ${tradingStyles.videoTrading}`} />
       <div className={tradingStyles.descargarPrograma}>
-        <BotonPack href="#programa" tono="rosa">Descargar programa <span aria-hidden="true">↓</span></BotonPack>
+        <BotonPack href="#programa">Descargar programa <span aria-hidden="true">↓</span></BotonPack>
       </div>
     </section>
   );
@@ -88,13 +88,13 @@ export function ProgramaEfa() {
 
 export function InscripcionEfa() {
   return (
-    <section className={`tbs-grid-blue ${tradingStyles.inscripcion}`} id="inscripcion">
+    <section className={`${tradingStyles.inscripcion}`} id="inscripcion">
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.inscripcionCabecera}>
-          <div><Etiqueta tono="blanco">Empieza cuando quieras</Etiqueta><TituloEfa /></div>
+          <div><Etiqueta>Empieza cuando quieras</Etiqueta><TituloEfa /></div>
           <div className={tradingStyles.precios}>
-            <article><div><span>12 meses</span><span>Aplazame</span></div><strong>{cursoEfa.mensual}</strong><BotonPack href="#informacion" tono="verde">Inscribirme hoy</BotonPack></article>
-            <article><div><span>Pago único</span><span>Garantía 15 días</span></div><strong>{cursoEfa.completo}</strong><BotonPack href="#informacion" tono="verde">Inscribirme hoy</BotonPack></article>
+            <article><div><span>12 meses</span><span>Aplazame</span></div><strong>{cursoEfa.mensual}</strong><BotonPack href="#informacion">Inscribirme hoy</BotonPack></article>
+            <article><div><span>Pago único</span><span>Garantía 15 días</span></div><strong>{cursoEfa.completo}</strong><BotonPack href="#informacion">Inscribirme hoy</BotonPack></article>
           </div>
         </div>
         <MasInformacion />
@@ -112,8 +112,8 @@ export function BarraEfa() {
           <p>European Financial <em>Advisor</em></p>
         </div>
         <div className={packStyles.barraAcciones}>
-          <BotonPack href="#inscripcion" tono="blanco">Inscríbete hoy</BotonPack>
-          <BotonPack href="#informacion" tono="cristal">Solicita información</BotonPack>
+          <BotonPack href="#inscripcion">Inscríbete hoy</BotonPack>
+          <BotonPack href="#informacion" tono="borde">Solicita información</BotonPack>
         </div>
       </div>
     </aside>

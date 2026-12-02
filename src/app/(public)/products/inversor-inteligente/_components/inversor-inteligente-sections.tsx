@@ -36,7 +36,7 @@ export function HeroInversor() {
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.hero}>
           <div>
-            <Etiqueta tono="lima">Plazas abiertas</Etiqueta>
+            <Etiqueta>Plazas abiertas</Etiqueta>
             <TituloInversor principal />
             <FormatoCurso />
           </div>
@@ -52,7 +52,7 @@ export function HeroInversor() {
             </div>
             <div className={packStyles.accionesResumen}>
               <BotonPack href="#inscripcion">Inscribirme ahora</BotonPack>
-              <BotonPack href="#informacion" tono="cristal">Solicitar información</BotonPack>
+              <BotonPack href="#informacion" tono="borde">Solicitar información</BotonPack>
             </div>
           </aside>
         </div>
@@ -60,7 +60,7 @@ export function HeroInversor() {
       </div>
       <VideoShowcase showPartners={false} poster="/products/pack-premium/presentacion.png" className={`${packStyles.video} ${tradingStyles.videoTrading}`} />
       <div className={tradingStyles.descargarPrograma}>
-        <BotonPack href="#programa" tono="rosa">Descargar programa <span aria-hidden="true">↓</span></BotonPack>
+        <BotonPack href="#programa">Descargar programa <span aria-hidden="true">↓</span></BotonPack>
       </div>
     </section>
   );
@@ -117,13 +117,13 @@ export function ProgramaInversor() {
 
 export function InscripcionInversor() {
   return (
-    <section className={`tbs-grid-blue ${tradingStyles.inscripcion}`} id="inscripcion">
+    <section className={`${tradingStyles.inscripcion}`} id="inscripcion">
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.inscripcionCabecera}>
-          <div><Etiqueta tono="blanco">Empieza cuando quieras</Etiqueta><TituloInversor /></div>
+          <div><Etiqueta>Empieza cuando quieras</Etiqueta><TituloInversor /></div>
           <div className={tradingStyles.precios}>
-            <article><div><span>12 meses</span><span>Aplazame</span></div><strong>{cursoInversor.mensual}</strong><BotonPack href="#informacion" tono="verde">Inscribirme hoy</BotonPack></article>
-            <article><div><span>Pago único</span><span>Garantía 15 días</span></div><strong>{cursoInversor.completo}</strong><BotonPack href="#informacion" tono="verde">Inscribirme hoy</BotonPack></article>
+            <article><div><span>12 meses</span><span>Aplazame</span></div><strong>{cursoInversor.mensual}</strong><BotonPack href="#informacion">Inscribirme hoy</BotonPack></article>
+            <article><div><span>Pago único</span><span>Garantía 15 días</span></div><strong>{cursoInversor.completo}</strong><BotonPack href="#informacion">Inscribirme hoy</BotonPack></article>
           </div>
         </div>
         <MasInformacion />
@@ -141,8 +141,8 @@ export function ClaseGratisInversor({ fechaInicial }: { fechaInicial: string }) 
           <div className={tradingStyles.claseImagen}>
             <Image src="/products/trading/clase-gratis.png" alt="Clase gratuita Aprende a invertir desde cero" fill sizes="(min-width: 900px) 50vw, calc(100vw - 48px)" />
           </div>
-          <article className={`${tradingStyles.claseFormulario} ${styles.claseFormularioInversor}`}>
-            <Etiqueta tono="lima">Plazas disponibles</Etiqueta>
+          <article className={tradingStyles.claseFormulario}>
+            <Etiqueta>Plazas disponibles</Etiqueta>
             <h3>Aprende a invertir<br />desde cero</h3>
             <p>Aprende una forma estructurada de analizar oportunidades, gestionar el riesgo y empezar a invertir, incluso con poco.</p>
             <ClaseGratisDetalles />
@@ -163,8 +163,8 @@ export function BarraInversor() {
           <p>Curso de <em>Inversor inteligente</em></p>
         </div>
         <div className={packStyles.barraAcciones}>
-          <BotonPack href="#inscripcion" tono="blanco">Inscríbete hoy</BotonPack>
-          <BotonPack href="#informacion" tono="cristal">Solicita información</BotonPack>
+          <BotonPack href="#inscripcion">Inscríbete hoy</BotonPack>
+          <BotonPack href="#informacion" tono="borde">Solicita información</BotonPack>
         </div>
       </div>
     </aside>

@@ -1,22 +1,16 @@
 .itinerario {
   display: grid;
   grid-template-columns: 1.35fr repeat(3, 1fr);
+  gap: 8px;
   margin-top: 24px;
 }
 
 .itinerario article {
   min-width: 0;
-  padding: 0 18px;
-  border-right: 3px solid #1f1e23;
-}
-
-.itinerario article:first-child {
-  padding-left: 0;
-}
-
-.itinerario article:last-child {
-  padding-right: 0;
-  border-right: 0;
+  padding: 18px;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 16px;
+  background: #fff;
 }
 
 .itinerario article > span {
@@ -44,28 +38,14 @@
 .itinerario article b {
   display: inline-block;
   margin-top: 8px;
-  border-radius: 5px;
+  border-radius: 8px;
   padding: 4px 7px;
-  background: rgb(31 30 35 / 10%);
+  background: var(--pack-zinc-100);
   font-size: 14px;
-}
-
-.mifid {
-  padding-right: 18px;
 }
 
 .mifid h3 {
   margin-top: 0;
-  border: 1.5px solid currentColor;
-  border-radius: 10px;
-  padding: 13px 12px;
-}
-
-.mifid p {
-  margin-top: -1px;
-  border: 1.5px solid currentColor;
-  border-radius: 10px;
-  padding: 12px;
 }
 
 @media (max-width: 900px) {
@@ -73,15 +53,4 @@
     grid-template-columns: 1fr;
   }
 
-  .itinerario article,
-  .itinerario article:first-child,
-  .itinerario article:last-child {
-    padding: 18px 0;
-    border-right: 0;
-    border-bottom: 2px solid #1f1e23;
-  }
-
-  .itinerario article:last-child {
-    border-bottom: 0;
-  }
 }

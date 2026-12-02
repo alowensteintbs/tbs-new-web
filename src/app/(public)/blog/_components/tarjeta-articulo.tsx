@@ -9,7 +9,7 @@ export function TarjetaArticulo({ articulo, destacada = false }: {
 }) {
   const contenido = (
     <>
-      <div className={`tbs-checkerboard ${styles.imagen}`} aria-hidden="true">
+      <div className={styles.imagen} aria-hidden="true">
         {articulo.imagen && <Image src={articulo.imagen} alt="" fill sizes="(min-width: 1280px) 580px, (min-width: 768px) 50vw, 100vw" className="object-cover" />}
       </div>
       <div className={styles.textoTarjeta}>

@@ -11,7 +11,6 @@ import {
   InscripcionTrading,
   ProgramaTrading,
 } from "./trading-sections";
-import styles from "./trading.module.css";
 
 export function TradingPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function TradingPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroTrading />

@@ -12,7 +12,7 @@ export function ColaboracionesSection({
   return (
     <section className={`tbs-grid-dark ${styles.colaboraciones}`}>
       <div className={styles.contenedor}>
-        <Etiqueta tono="blanco">Método + respaldo = seguridad</Etiqueta>
+        <Etiqueta>Método + respaldo = seguridad</Etiqueta>
         <h2 className={styles.tituloSeccion}>
           Colaboramos con <em>los mejores</em>
         </h2>

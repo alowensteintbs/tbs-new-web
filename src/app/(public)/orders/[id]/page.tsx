@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { formatPrice } from "@/lib/currency-resolver";
 import { readGatewayConfig } from "@/lib/payments/checkout";
-import { Container } from "@/components/ui/container";
+import "@/components/home/home.css";
+import { SiteHeader } from "@/components/layout/site-header";
 import { PendingPoller } from "./pending-poller";
 
 export const metadata: Metadata = { title: "Tu pedido" };
@@ -17,7 +18,7 @@ const STATUS_COPY: Record<
 > = {
   PENDING: {
     label: "Pendiente de pago",
-    tone: "bg-amber-100 text-amber-800",
+    tone: "bg-zinc-200 text-tbs-ink",
     note: "Estamos esperando la confirmación de tu pago.",
   },
   PAID: {
@@ -32,12 +33,12 @@ const STATUS_COPY: Record<
   },
   CANCELLED: {
     label: "Cancelado",
-    tone: "bg-gray-100 text-gray-600",
+    tone: "bg-zinc-200 text-zinc-600",
     note: "Este pedido fue cancelado.",
   },
   REFUNDED: {
     label: "Reembolsado",
-    tone: "bg-gray-100 text-gray-600",
+    tone: "bg-zinc-200 text-zinc-600",
     note: "Este pedido fue reembolsado.",
   },
   FAILED: {
@@ -88,29 +89,30 @@ export default async function OrderStatusPage({
       : undefined;
 
   return (
-    <Container className="py-12">
+    <main className="min-h-screen min-w-0 bg-zinc-100 px-4 pb-20 pt-36 text-tbs-ink xl:px-10 xl:pb-[120px] xl:pt-48">
+      <SiteHeader />
       <div className="mx-auto max-w-lg space-y-6">
         <div className="space-y-2 text-center">
           <span
-            className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${status.tone}`}
+            className={`inline-block rounded-full px-3 py-1 font-raleway text-xs font-bold ${status.tone}`}
           >
             {status.label}
           </span>
-          <h1 className="text-2xl font-bold text-gray-900">Pedido {order.number}</h1>
+          <h1 className="font-space text-4xl font-bold tracking-[-0.02em] text-tbs-ink">Pedido {order.number}</h1>
           {awaitingConfirmation && justReturned ? (
-            <p className="flex items-center justify-center gap-2 text-sm text-gray-500">
-              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-gray-300 border-t-gray-600" />
+            <p className="flex items-center justify-center gap-2 font-raleway text-sm text-zinc-600">
+              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-zinc-300 border-t-tbs-ink" />
               Estamos confirmando tu pago, esto puede tardar unos segundos…
             </p>
           ) : (
-            <p className="text-sm text-gray-500">{status.note}</p>
+            <p className="font-raleway text-sm text-zinc-600">{status.note}</p>
           )}
         </div>
 
         {awaitingConfirmation && <PendingPoller active />}
 
-        <div className="rounded-xl border border-gray-200 bg-white p-5">
-          <ul className="space-y-2 text-sm text-gray-700">
+        <div className="rounded-2xl border border-tbs-ink/10 bg-white p-5">
+          <ul className="space-y-2 font-raleway text-sm text-zinc-700">
             {order.items.map((it, i) => (
               <li key={i} className="flex justify-between">
                 <span>
@@ -120,14 +122,14 @@ export default async function OrderStatusPage({
               </li>
             ))}
           </ul>
-          <div className="mt-4 space-y-1 border-t border-gray-100 pt-4">
+          <div className="mt-4 space-y-1 border-t border-tbs-ink/10 pt-4">
             {Number(order.discountAmount) > 0 && (
               <>
-                <div className="flex justify-between text-sm text-gray-600">
+                <div className="flex justify-between font-raleway text-sm text-zinc-600">
                   <span>Subtotal</span>
                   <span>{formatPrice(Number(order.subtotal), order.currency.code)}</span>
                 </div>
-                <div className="flex justify-between text-sm text-green-700">
+                <div className="flex justify-between font-raleway text-sm text-tbs-ink">
                   <span>
                     Descuento{order.couponCode ? ` (${order.couponCode})` : ""}
                   </span>
@@ -137,7 +139,7 @@ export default async function OrderStatusPage({
                 </div>
               </>
             )}
-            <div className="flex justify-between text-base font-semibold text-gray-900">
+            <div className="flex justify-between font-space text-base font-bold text-tbs-ink">
               <span>Total</span>
               <span>{formatPrice(Number(order.total), order.currency.code)}</span>
             </div>
@@ -145,16 +147,16 @@ export default async function OrderStatusPage({
         </div>
 
         {manualInstructions && (
-          <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-            <h2 className="mb-2 text-sm font-semibold text-gray-900">
+          <div className="rounded-2xl border border-tbs-ink/10 bg-white p-5">
+            <h2 className="mb-2 font-space text-sm font-bold text-tbs-ink">
               Instrucciones de pago
             </h2>
-            <p className="whitespace-pre-line text-sm text-gray-600">
+            <p className="whitespace-pre-line font-raleway text-sm text-zinc-600">
               {manualInstructions}
             </p>
           </div>
         )}
       </div>
-    </Container>
+    </main>
   );
 }

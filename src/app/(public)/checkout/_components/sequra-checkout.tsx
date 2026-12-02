@@ -81,14 +81,14 @@ export function SequraCheckout({ html }: { html: string }) {
     <>
       {status === "loading" && (
         <div className="fixed inset-0 z-[999998] grid place-items-center bg-black/30" role="status">
-          <span className="rounded-lg bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-xl">
+          <span className="rounded-2xl bg-white px-5 py-3 text-sm font-medium text-tbs-ink shadow-[0_2px_10px_rgba(18,18,20,0.25)]">
             Cargando formulario de seQura…
           </span>
         </div>
       )}
       {status === "error" && (
         <div className="fixed inset-0 z-[999998] grid place-items-center bg-black/30 p-4" role="alert">
-          <p className="max-w-md rounded-lg bg-white p-5 text-sm text-red-700 shadow-xl">
+          <p className="max-w-md rounded-2xl bg-white p-5 text-sm text-[#bd163f] shadow-[0_2px_10px_rgba(18,18,20,0.25)]">
             No se pudo cargar el formulario de seQura. Elige otro medio de pago o inténtalo de nuevo.
           </p>
         </div>

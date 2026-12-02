@@ -42,7 +42,7 @@ export function HeroAcciones() {
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.hero}>
           <div>
-            <Etiqueta tono="lima">Plazas abiertas</Etiqueta>
+            <Etiqueta>Plazas abiertas</Etiqueta>
             <TituloAcciones principal />
             <FormatoCurso />
           </div>
@@ -69,7 +69,7 @@ export function HeroAcciones() {
             </div>
             <div className={packStyles.accionesResumen}>
               <BotonPack href="#inscripcion">Inscribirme ahora</BotonPack>
-              <BotonPack href="#informacion" tono="cristal">
+              <BotonPack href="#informacion" tono="borde">
                 Solicitar información
               </BotonPack>
             </div>
@@ -85,7 +85,7 @@ export function HeroAcciones() {
         className={`${packStyles.video} ${tradingStyles.videoTrading}`}
       />
       <div className={tradingStyles.descargarPrograma}>
-        <BotonPack href="#programa" tono="rosa">
+        <BotonPack href="#programa">
           Descargar programa <span aria-hidden="true">↓</span>
         </BotonPack>
       </div>
@@ -118,13 +118,13 @@ export function ProgramaAcciones() {
 export function InscripcionAcciones() {
   return (
     <section
-      className={`tbs-grid-blue ${tradingStyles.inscripcion}`}
+      className={`${tradingStyles.inscripcion}`}
       id="inscripcion"
     >
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.inscripcionCabecera}>
           <div>
-            <Etiqueta tono="blanco">Empieza cuando quieras</Etiqueta>
+            <Etiqueta>Empieza cuando quieras</Etiqueta>
             <TituloAcciones />
           </div>
           <div className={tradingStyles.precios}>
@@ -134,7 +134,7 @@ export function InscripcionAcciones() {
                 <span>Aplazame</span>
               </div>
               <strong>{cursoAcciones.mensual}</strong>
-              <BotonPack href="#informacion" tono="verde">
+              <BotonPack href="#informacion">
                 Inscribirme hoy
               </BotonPack>
             </article>
@@ -144,7 +144,7 @@ export function InscripcionAcciones() {
                 <span>Garantía 15 días</span>
               </div>
               <strong>{cursoAcciones.completo}</strong>
-              <BotonPack href="#informacion" tono="verde">
+              <BotonPack href="#informacion">
                 Inscribirme hoy
               </BotonPack>
             </article>
@@ -181,10 +181,8 @@ export function ClaseGratisAcciones({
               sizes="(min-width: 900px) 50vw, calc(100vw - 48px)"
             />
           </div>
-          <article
-            className={`${tradingStyles.claseFormulario} ${styles.claseFormularioAcciones}`}
-          >
-            <Etiqueta tono="lima">Plazas disponibles</Etiqueta>
+          <article className={tradingStyles.claseFormulario}>
+            <Etiqueta>Plazas disponibles</Etiqueta>
             <h3>
               Aprende Bolsa
               <br />
@@ -225,10 +223,10 @@ export function BarraAcciones() {
           </p>
         </div>
         <div className={packStyles.barraAcciones}>
-          <BotonPack href="#inscripcion" tono="blanco">
+          <BotonPack href="#inscripcion">
             Inscríbete hoy
           </BotonPack>
-          <BotonPack href="#informacion" tono="cristal">
+          <BotonPack href="#informacion" tono="borde">
             Solicita información
           </BotonPack>
         </div>

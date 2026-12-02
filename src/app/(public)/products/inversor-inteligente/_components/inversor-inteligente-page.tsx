@@ -12,7 +12,6 @@ import {
   InscripcionInversor,
   ProgramaInversor,
 } from "./inversor-inteligente-sections";
-import styles from "./inversor-inteligente.module.css";
 
 export function InversorInteligentePage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -20,7 +19,7 @@ export function InversorInteligentePage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroInversor />

@@ -27,19 +27,20 @@ export default async function BlogPage({ searchParams }: {
   ));
 
   return (
-    <div className={`tbs-grid-dark min-h-screen overflow-clip font-raleway text-white ${styles.blog}`}>
+    <div className={`min-h-screen overflow-clip font-raleway text-white ${styles.blog}`}>
       <SiteHeader />
       <main>
         <section className={styles.hero} aria-labelledby="titulo-blog">
           <div className={styles.contenedor}>
+            <span className={styles.etiqueta}>Blog TBS</span>
             <h1 id="titulo-blog">Hablemos<br />de <em>actualidad</em></h1>
-            <p className={styles.descripcion}>Inversión, economía, actualidad y finanzas explicadas para que<br className="hidden md:block" /> entiendas qué está pasando y por qué puede importarte.</p>
+            <p className={styles.descripcion}>Inversión, economía, actualidad y finanzas explicadas para que entiendas qué está pasando y por qué puede importarte.</p>
             <div className={styles.destacados} aria-label="Artículos destacados" tabIndex={0}>
               {articulos.slice(0, 3).map((articulo) => <TarjetaArticulo key={articulo.id} articulo={articulo} destacada />)}
             </div>
           </div>
         </section>
-        <section id="articulos" className={`tbs-grid-light ${styles.catalogo}`} aria-label="Artículos del blog">
+        <section id="articulos" className={styles.catalogo} aria-label="Artículos del blog">
           <div className={styles.contenedor}>
             <div className={styles.barra}>
               <nav aria-label="Categorías del blog" className={`${styles.filtros} ${styles.filtrosEscritorio}`}>
@@ -56,7 +57,7 @@ export default async function BlogPage({ searchParams }: {
             </div> : <p className={styles.vacio}>Próximamente encontrarás artículos en esta categoría.</p>}
           </div>
         </section>
-        <FreeCoursesSection className="!h-auto pb-[160px] xl:min-h-[910px]" showIntro={false} />
+        <FreeCoursesSection light className="!h-auto bg-[#f4f4f5] pb-20 xl:!pt-[120px] xl:pb-[120px]" showIntro={false} />
         <LlamadaSection landingSlug="blog" fechaInicial={fechaInicial} producto="Blog" ocultarDatosContacto />
       </main>
       <AppFooterSection showAppPromo={false} />

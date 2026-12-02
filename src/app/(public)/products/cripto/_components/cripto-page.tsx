@@ -11,7 +11,6 @@ import {
   InscripcionCripto,
   ProgramaCripto,
 } from "./cripto-sections";
-import styles from "./cripto.module.css";
 
 export function CriptoPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function CriptoPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroCripto />

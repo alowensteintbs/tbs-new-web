@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getActiveCurrency } from "@/lib/currency-resolver";
 import { getVisibleProducts, getVisibleCategories } from "@/lib/catalog";
 import { getPagination, getTotalPages } from "@/lib/pagination";
-import { Container } from "@/components/ui/container";
+import { SectionBadge } from "@/components/home/section-badge";
 import { ProductCard } from "@/components/catalog/product-card";
 import { Pagination } from "@/app/admin/_components/pagination";
 import { cn } from "@/lib/utils";
@@ -41,96 +41,86 @@ export default async function ProductsPage({
   const totalPages = getTotalPages(total);
 
   return (
-    <Container className="py-12 sm:py-16">
-      <div className="flex flex-col gap-2">
-        <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-          Catálogo
-        </span>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Productos
-        </h1>
-        <p className="max-w-2xl text-sm text-gray-500 sm:text-base">
-          Explora los cursos y programas de Traders Business School para potenciar tu
-          operativa en los mercados.
-        </p>
-      </div>
-
-      {categories.length > 0 && (
-        <nav className="mt-8 flex flex-wrap gap-2" aria-label="Categorías">
-          <CategoryChip href="/products" active={!categorySlug} label="Todos" />
-          {categories.map((c) => (
-            <CategoryChip
-              key={c.slug}
-              href={`/products?category=${c.slug}`}
-              active={categorySlug === c.slug}
-              label={c.name}
-            />
-          ))}
-        </nav>
-      )}
-
-      {products.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-gray-50/60 px-6 py-20 text-center">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            className="h-12 w-12 text-gray-300"
-            aria-hidden="true"
-          >
-            <path d="M6 7h12l1 13.5a1 1 0 0 1-1 1.5H6a1 1 0 0 1-1-1.5L6 7Z" />
-            <path d="M9 10V6a3 3 0 0 1 6 0v4" />
-          </svg>
-          <p className="mt-4 text-sm font-medium text-gray-900">
-            No hay productos disponibles
-          </p>
-          <p className="mt-1 max-w-sm text-sm text-gray-500">
-            Todavía no cargamos productos en esta categoría. Vuelve a intentarlo más
-            tarde o prueba con otra categoría.
+    <main className="min-h-screen bg-zinc-100 px-4 py-20 text-tbs-ink xl:px-10 xl:py-[120px]">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="flex flex-col gap-3">
+          <SectionBadge className="self-start">Catálogo</SectionBadge>
+          <h1 className="font-space text-5xl font-bold leading-[0.98] tracking-[-1px] xl:text-[64px] xl:leading-[64px] xl:tracking-[-1.6px]">
+            Productos
+          </h1>
+          <p className="max-w-2xl font-raleway text-base leading-6 text-zinc-600">
+            Explora los cursos y programas de Traders Business School para potenciar tu operativa en
+            los mercados.
           </p>
         </div>
-      ) : (
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 lg:gap-8">
-          {products.map((p) => (
-            <ProductCard
-              key={p.landingSlug}
-              product={{
-                landingSlug: p.landingSlug,
-                name: p.name,
-                imageUrl: p.imageUrl,
-                amount: p.amount,
-                currencyCode: currency?.code ?? null,
-              }}
-            />
-          ))}
-        </div>
-      )}
 
-      <div className="mt-12">
-        <Pagination page={page} totalPages={totalPages} searchParams={params} />
+        {categories.length > 0 && (
+          <nav className="mt-8 flex flex-wrap gap-2" aria-label="Categorías">
+            <CategoryChip href="/products" active={!categorySlug} label="Todos" />
+            {categories.map((c) => (
+              <CategoryChip
+                key={c.slug}
+                href={`/products?category=${c.slug}`}
+                active={categorySlug === c.slug}
+                label={c.name}
+              />
+            ))}
+          </nav>
+        )}
+
+        {products.length === 0 ? (
+          <div className="mt-10 flex flex-col items-center justify-center rounded-2xl border border-tbs-ink/10 bg-white px-6 py-20 text-center">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              className="h-12 w-12 text-zinc-400"
+              aria-hidden="true"
+            >
+              <path d="M6 7h12l1 13.5a1 1 0 0 1-1 1.5H6a1 1 0 0 1-1-1.5L6 7Z" />
+              <path d="M9 10V6a3 3 0 0 1 6 0v4" />
+            </svg>
+            <p className="mt-4 font-space text-base font-bold">No hay productos disponibles</p>
+            <p className="mt-1 max-w-sm font-raleway text-[15px] leading-[22px] text-zinc-600">
+              Todavía no cargamos productos en esta categoría. Vuelve a intentarlo más tarde o
+              prueba con otra categoría.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {products.map((p) => (
+              <ProductCard
+                key={p.landingSlug}
+                product={{
+                  landingSlug: p.landingSlug,
+                  name: p.name,
+                  imageUrl: p.imageUrl,
+                  amount: p.amount,
+                  currencyCode: currency?.code ?? null,
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-12">
+          <Pagination page={page} totalPages={totalPages} searchParams={params} />
+        </div>
       </div>
-    </Container>
+    </main>
   );
 }
 
-function CategoryChip({
-  href,
-  active,
-  label,
-}: {
-  href: string;
-  active: boolean;
-  label: string;
-}) {
+function CategoryChip({ href, active, label }: { href: string; active: boolean; label: string }) {
   return (
     <Link
       href={href}
       className={cn(
-        "rounded-full px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2",
+        "rounded-full border px-4 py-1.5 font-space text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tbs-magenta",
         active
-          ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
-          : "border border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900"
+          ? "border-tbs-ink bg-tbs-ink text-white"
+          : "border-tbs-ink/10 bg-white text-zinc-600 hover:border-tbs-ink hover:text-tbs-ink",
       )}
     >
       {label}

@@ -45,7 +45,7 @@ export function HeroTradingAlgoritmico() {
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.hero}>
           <div>
-            <Etiqueta tono="lima">Plazas abiertas</Etiqueta>
+            <Etiqueta>Plazas abiertas</Etiqueta>
             <TituloTradingAlgoritmico principal />
             <FormatoCurso />
           </div>
@@ -72,7 +72,7 @@ export function HeroTradingAlgoritmico() {
             </div>
             <div className={packStyles.accionesResumen}>
               <BotonPack href="#inscripcion">Inscribirme ahora</BotonPack>
-              <BotonPack href="#informacion" tono="cristal">
+              <BotonPack href="#informacion" tono="borde">
                 Solicitar información
               </BotonPack>
             </div>
@@ -88,7 +88,7 @@ export function HeroTradingAlgoritmico() {
         className={`${packStyles.video} ${tradingStyles.videoTrading}`}
       />
       <div className={tradingStyles.descargarPrograma}>
-        <BotonPack href="#programa" tono="rosa">
+        <BotonPack href="#programa">
           Descargar programa <span aria-hidden="true">↓</span>
         </BotonPack>
       </div>
@@ -209,27 +209,27 @@ export function ProgramaTradingAlgoritmico() {
 export function InscripcionTradingAlgoritmico() {
   return (
     <section
-      className={`tbs-grid-blue ${tradingStyles.inscripcion}`}
+      className={`${tradingStyles.inscripcion}`}
       id="inscripcion"
     >
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.inscripcionCabecera}>
           <div>
-            <Etiqueta tono="blanco">Empieza cuando quieras</Etiqueta>
+            <Etiqueta>Empieza cuando quieras</Etiqueta>
             <TituloTradingAlgoritmico />
           </div>
           <div className={tradingStyles.precios}>
             <article>
               <div><span>12 meses</span><span>Aplazame</span></div>
               <strong>{cursoTradingAlgoritmico.mensual}</strong>
-              <BotonPack href="#informacion" tono="verde">
+              <BotonPack href="#informacion">
                 Inscribirme hoy
               </BotonPack>
             </article>
             <article>
               <div><span>Pago único</span><span>Garantía 15 días</span></div>
               <strong>{cursoTradingAlgoritmico.completo}</strong>
-              <BotonPack href="#informacion" tono="verde">
+              <BotonPack href="#informacion">
                 Inscribirme hoy
               </BotonPack>
             </article>
@@ -256,8 +256,8 @@ export function BarraTradingAlgoritmico() {
           <p>Curso de <em>Trading Algorítmico</em></p>
         </div>
         <div className={packStyles.barraAcciones}>
-          <BotonPack href="#inscripcion" tono="blanco">Inscríbete hoy</BotonPack>
-          <BotonPack href="#informacion" tono="cristal">Solicita información</BotonPack>
+          <BotonPack href="#inscripcion">Inscríbete hoy</BotonPack>
+          <BotonPack href="#informacion" tono="borde">Solicita información</BotonPack>
         </div>
       </div>
     </aside>

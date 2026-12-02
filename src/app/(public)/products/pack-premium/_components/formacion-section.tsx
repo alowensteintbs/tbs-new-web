@@ -8,7 +8,7 @@ import styles from "./pack-premium.module.css";
 export function CertificacionSection() {
   return (
     <section
-      className={`tbs-grid-light ${styles.certificacion}`}
+      className={styles.certificacion}
       aria-labelledby="titulo-certificacion"
     >
       <div className={styles.contenedor}>
@@ -71,7 +71,7 @@ export function CertificacionSection() {
 
 export function FormacionSection() {
   return (
-    <section className={`tbs-grid-light ${styles.formacion}`} id="contenido">
+    <section className={styles.formacion} id="contenido">
       <div className={styles.contenedor}>
         <Etiqueta>Cripto + acciones + trading + IA</Etiqueta>
         <h2 className={styles.tituloSeccion}>

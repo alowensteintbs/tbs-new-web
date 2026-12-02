@@ -92,7 +92,7 @@ export function AppFooterSection({ showAppPromo = true }: AppFooterSectionProps)
       {showAppPromo && <section className="px-4 pt-20 xl:h-[965px] xl:px-10 xl:pt-[60px]">
         <div className="mx-auto max-w-[1200px] text-center">
           <span className="inline-flex font-space text-xs font-bold uppercase tracking-[0.16em] text-tbs-magenta">App gratis</span>
-          <h2 className="mx-auto mt-9 max-w-[720px] font-space text-[32px] font-bold leading-[.92] tracking-[-1.2px] text-[#e6f0ff] xl:text-[66px] xl:leading-[56px]">
+          <h2 className="mx-auto mt-9 max-w-[720px] font-space text-[32px] font-bold leading-[.92] tracking-[-1.2px] text-[#f4f4f5] xl:text-[66px] xl:leading-[56px]">
             Lo que necesitas para<br />entender cómo invertir,<br /><em className="font-playfair font-normal">en una sola app.</em>
           </h2>
           <div className="mt-9 flex flex-col items-center gap-4 font-space text-white xl:flex-row xl:justify-center xl:gap-2">

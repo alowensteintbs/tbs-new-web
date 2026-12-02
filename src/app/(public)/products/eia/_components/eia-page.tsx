@@ -11,7 +11,6 @@ import {
   InscripcionEia,
   ProgramaEia,
 } from "./eia-sections";
-import styles from "./eia.module.css";
 
 export function EiaPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function EiaPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroEia />

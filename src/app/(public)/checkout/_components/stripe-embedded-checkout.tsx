@@ -27,7 +27,7 @@ export function StripeEmbeddedCheckout({
   );
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-1">
+    <div className="rounded-2xl border border-tbs-ink/10 bg-white p-1">
       <EmbeddedCheckoutProvider
         stripe={stripePromise}
         options={{ clientSecret }}

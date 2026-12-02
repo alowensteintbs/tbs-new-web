@@ -1,19 +1,26 @@
-import Link from "next/link";
-import { Container } from "@/components/ui/container";
+import "@/components/home/home.css";
+import { HomeButton } from "@/components/home/home-button";
+import { SectionBadge } from "@/components/home/section-badge";
+import { SiteHeader } from "@/components/layout/site-header";
 
 export default function PublicNotFound() {
   return (
-    <Container className="py-20 text-center">
-      <h1 className="text-2xl font-semibold text-gray-900">Página no encontrada</h1>
-      <p className="mt-2 text-gray-500">
-        El contenido que buscas no existe o fue movido.
-      </p>
-      <Link
-        href="/"
-        className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
-      >
-        Volver al inicio
-      </Link>
-    </Container>
+    <main className="min-w-0 overflow-clip bg-[#0d0d0f]">
+      <SiteHeader />
+      <section className="flex min-h-screen flex-col items-start justify-center px-4 pb-20 pt-40 xl:px-10">
+        <div className="mx-auto w-full max-w-[1200px]">
+          <SectionBadge>Error 404</SectionBadge>
+          <h1 className="mt-[18px] font-space text-5xl font-bold leading-[0.98] tracking-[-1px] text-[#f7f7f7] xl:text-[64px] xl:leading-[64px] xl:tracking-[-1.6px]">
+            Página no encontrada
+          </h1>
+          <p className="mt-6 max-w-xl font-raleway text-base leading-6 text-zinc-400 xl:text-lg xl:leading-7">
+            El contenido que buscas no existe o fue movido.
+          </p>
+          <HomeButton href="/" variant="magenta" className="mt-10 h-12 px-7 text-base font-bold">
+            Volver al inicio
+          </HomeButton>
+        </div>
+      </section>
+    </main>
   );
 }

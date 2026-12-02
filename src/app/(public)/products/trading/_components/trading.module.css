@@ -1,7 +1,3 @@
-.pagina {
-  background: #121214;
-}
-
 .contenedor {
   width: min(1200px, calc(100% - 48px));
   margin-inline: auto;
@@ -20,7 +16,7 @@
 
 .tituloTrading {
   margin-top: 18px;
-  color: #f7f7f7;
+  color: var(--pack-texto);
   font-family: var(--font-tbs-raleway), sans-serif;
   font-size: 80px;
   font-weight: 800;
@@ -57,13 +53,20 @@
 
 .programaSeccion {
   padding-block: 36px 120px;
-  border-radius: 36px;
-  color: #1f1e23;
+  border-radius: 20px;
+  color: var(--pack-tinta);
 }
 
 .inscripcion {
   padding-block: 110px;
-  border-radius: 36px;
+  border-radius: 20px;
+  background-color: var(--pack-zinc-100);
+  color: var(--pack-tinta);
+}
+
+/* La inscripción va sobre fondo claro: el título pasa a tinta. */
+.inscripcion .tituloTrading {
+  color: var(--pack-tinta);
 }
 
 .inscripcionCabecera {
@@ -85,8 +88,9 @@
   align-items: center;
   min-width: 0;
   padding: 26px;
-  border-radius: 28px;
-  background: #0055d666;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 16px;
+  background: #fff;
   text-align: center;
 }
 
@@ -100,9 +104,10 @@
 
 .precios article > span,
 .precios article > div > span {
-  border: 1px solid #fff9;
-  border-radius: 7px;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 8px;
   padding: 3px 8px;
+  color: var(--pack-zinc-600);
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -116,38 +121,9 @@
   letter-spacing: -0.06em;
 }
 
-.precios small {
-  min-height: 40px;
-  margin-top: 6px;
-  font-size: 13px;
-}
-
 .precios a {
   width: 100%;
   margin-top: 20px;
-}
-
-.informacion {
-  display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: 48px;
-  margin-top: 36px;
-  padding: 28px;
-  border-radius: 28px;
-  background: #0055d655;
-}
-
-.informacion h2 {
-  font-size: clamp(36px, 4vw, 58px);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-}
-
-.informacion p {
-  margin-top: 18px;
-  font-size: 16px;
-  line-height: 1.35;
 }
 
 .claseGratis {
@@ -156,7 +132,7 @@
 
 .claseGratis > div > h2 {
   margin-top: 16px;
-  color: #f7f7f7;
+  color: var(--pack-texto);
   font-size: clamp(38px, 4vw, 58px);
   font-weight: 800;
   line-height: 0.96;
@@ -179,7 +155,7 @@
   position: relative;
   min-height: 520px;
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: 16px;
 }
 
 .claseImagen img,
@@ -194,22 +170,14 @@
 
 .claseFormulario {
   padding: 34px;
-  border: 0;
-  border-radius: 30px;
-  background: #dfff0014;
-}
-
-.claseFormularioAlgoritmico {
-  border: 0;
-  background:
-    radial-gradient(circle at 22% 32%, rgb(157 190 19 / 13%), transparent 42%),
-    radial-gradient(circle at 78% 72%, rgb(157 190 19 / 10%), transparent 46%),
-    #182006;
+  border: 1px solid var(--pack-linea-oscura);
+  border-radius: 16px;
+  background: var(--pack-tinta);
 }
 
 .claseFormulario h3 {
   margin-top: 16px;
-  color: #f7f7f7;
+  color: var(--pack-texto);
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(40px, 4vw, 62px);
   font-weight: 700;
@@ -220,7 +188,7 @@
 .claseFormulario > p {
   margin-block: 18px 26px;
   max-width: 520px;
-  color: #f7f7f7;
+  color: var(--pack-texto);
   font-size: 16px;
   line-height: 1.35;
 }
@@ -236,7 +204,6 @@
 
   .hero,
   .inscripcionCabecera,
-  .informacion,
   .claseGratisGrid {
     grid-template-columns: 1fr;
   }
@@ -278,11 +245,6 @@
     font-size: 64px;
   }
 
-  .informacion {
-    gap: 28px;
-    padding: 22px;
-  }
-
   .claseGratis {
     padding-block: 90px;
   }
@@ -310,18 +272,14 @@
     font-size: 46px;
   }
 
-  .precios small {
-    font-size: 11px;
-  }
-
   .claseImagen {
     min-height: 300px;
   }
 }
 
-.formatoClase { display: flex; gap: 12px; color: #daff0a; font-size: 14px; font-weight: 700; }
-.formatoClase span { display: flex; flex: 1; align-items: center; justify-content: flex-start; gap: 12px; min-height: 58px; background: #daff0a1a; border-radius: 12px; padding: 12px 18px; }
-.formatoClase img { width: 30px; height: 30px; flex: 0 0 30px; filter: brightness(0) saturate(100%) invert(91%) sepia(98%) saturate(1280%) hue-rotate(20deg) brightness(106%) contrast(106%); }
+.formatoClase { display: flex; gap: 12px; color: var(--pack-texto); font-size: 14px; font-weight: 700; }
+.formatoClase span { display: flex; flex: 1; align-items: center; justify-content: flex-start; gap: 12px; min-height: 58px; background: var(--pack-campo-oscuro); border-radius: 12px; padding: 12px 18px; }
+.formatoClase img { width: 30px; height: 30px; flex: 0 0 30px; filter: brightness(0) invert(1); }
 @media (min-width: 901px) {
   .inscripcion { padding-block: 120px; }
   .tituloTrading { letter-spacing: 0; }

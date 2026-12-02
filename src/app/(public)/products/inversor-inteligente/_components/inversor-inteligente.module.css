@@ -1,7 +1,3 @@
-.pagina {
-  background: #121214;
-}
-
 .tituloInversor {
   max-width: 590px;
   letter-spacing: -0.055em;
@@ -37,12 +33,12 @@
 
 .ventajasCertificacion {
   padding-right: 16px;
-  border-right: 3px solid #1f1e23;
 }
 
 .ventajasCertificacion li {
-  border: 1.5px solid #1f1e23;
-  border-radius: 8px;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 12px;
+  background: #fff;
   padding: 7px 10px;
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 14px;
@@ -52,16 +48,14 @@
 }
 
 .ventajasCertificacion li + li {
-  margin-top: -1px;
+  margin-top: 8px;
 }
 
 .certificacionOpciones article {
-  padding-left: 16px;
-  border-right: 3px solid #1f1e23;
-}
-
-.certificacionOpciones article:last-child {
-  border-right: 0;
+  padding: 16px;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 16px;
+  background: #fff;
 }
 
 .certificacionOpciones header {
@@ -77,8 +71,8 @@
 }
 
 .certificacionOpciones header span {
-  border: 1px solid currentColor;
-  border-radius: 999px;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 8px;
   padding: 3px 8px;
   font-size: 11px;
   font-weight: 700;
@@ -98,27 +92,19 @@
 .certificacionOpciones article b {
   display: inline-block;
   margin-top: 10px;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 5px 8px;
-  background: rgb(31 30 35 / 10%);
+  background: var(--pack-zinc-100);
   font-size: 14px;
 }
 
 .programaInversor {
   margin-top: 0;
-  border-radius: 0 0 36px 36px;
+  border-radius: 0 0 20px 20px;
 }
 
 .programaInversor img[src^="/products/inversor-inteligente/programa/"] {
   filter: brightness(0) invert(1);
-}
-
-.claseFormularioInversor {
-  border: 0;
-  background:
-    radial-gradient(circle at 22% 32%, rgb(157 190 19 / 13%), transparent 42%),
-    radial-gradient(circle at 78% 72%, rgb(157 190 19 / 10%), transparent 46%),
-    #182006;
 }
 
 @media (min-width: 901px) {
@@ -153,19 +139,7 @@
     grid-template-columns: 1fr;
   }
 
-  .ventajasCertificacion,
-  .certificacionOpciones article {
-    padding: 0 0 18px;
-    border-right: 0;
-    border-bottom: 2px solid #1f1e23;
-  }
-
-  .certificacionOpciones article:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .programaInversor {
-    border-radius: 0 0 28px 28px;
+  .ventajasCertificacion {
+    padding: 0;
   }
 }

@@ -5,18 +5,8 @@ import { SectionBadge } from "@/components/home/section-badge";
 import { cn } from "@/lib/utils";
 import styles from "./pack-premium.module.css";
 
-export function Etiqueta({
-  children,
-  tono = "neutro",
-}: {
-  children: ReactNode;
-  tono?: "lima" | "neutro" | "blanco" | "rosa";
-}) {
-  return (
-    <SectionBadge className={cn(styles.etiqueta, styles[tono])}>
-      {children}
-    </SectionBadge>
-  );
+export function Etiqueta({ children }: { children: ReactNode }) {
+  return <SectionBadge>{children}</SectionBadge>;
 }
 
 export function TituloPack({ principal = false }: { principal?: boolean }) {
@@ -35,19 +25,19 @@ export function TituloPack({ principal = false }: { principal?: boolean }) {
 export function BotonPack({
   children,
   href,
-  tono = "lima",
+  tono = "magenta",
   className,
 }: {
   children: ReactNode;
   href: string;
-  tono?: "lima" | "cristal" | "blanco" | "verde" | "rosa";
+  tono?: "magenta" | "borde";
   className?: string;
 }) {
   return (
     <HomeButton
       href={href}
-      variant="magenta"
-      className={cn(styles.boton, styles[`boton_${tono}`], className)}
+      variant={tono === "borde" ? "outline" : "magenta"}
+      className={cn(styles.boton, tono === "borde" && styles.boton_borde, className)}
     >
       {children}
     </HomeButton>

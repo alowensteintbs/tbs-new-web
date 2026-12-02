@@ -281,7 +281,7 @@ export function FormularioContacto({
               : "Elige una fecha y un horario disponible para tu llamada."
             : "Tus datos se registrarán de forma segura para que podamos contactarte."}
         </p>}
-        <HomeButton type="submit" disabled={enviando || (agenda && cargandoHorarios)} variant={agenda ? "magenta" : "green"} className={styles.enviarBoton}>
+        <HomeButton type="submit" disabled={enviando || (agenda && cargandoHorarios)} variant="magenta" className={styles.enviarBoton}>
           {enviando ? (agenda ? "Confirmando…" : "Enviando…") : agenda ? "Continuar" : claseGratis ? "Apuntarme" : "Solicitar información"}
         </HomeButton>
       </div>}

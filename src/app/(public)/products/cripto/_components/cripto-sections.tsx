@@ -37,7 +37,7 @@ export function HeroCripto() {
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.hero}>
           <div>
-            <Etiqueta tono="lima">Plazas abiertas</Etiqueta>
+            <Etiqueta>Plazas abiertas</Etiqueta>
             <TituloCripto principal />
             <FormatoCurso />
           </div>
@@ -61,7 +61,7 @@ export function HeroCripto() {
             </div>
             <div className={packStyles.accionesResumen}>
               <BotonPack href="#inscripcion">Inscribirme ahora</BotonPack>
-              <BotonPack href="#informacion" tono="cristal">Solicitar información</BotonPack>
+              <BotonPack href="#informacion" tono="borde">Solicitar información</BotonPack>
             </div>
           </aside>
         </div>
@@ -75,7 +75,7 @@ export function HeroCripto() {
         className={`${packStyles.video} ${tradingStyles.videoTrading}`}
       />
       <div className={tradingStyles.descargarPrograma}>
-        <BotonPack href="#programa" tono="rosa">
+        <BotonPack href="#programa">
           Descargar programa <span aria-hidden="true">↓</span>
         </BotonPack>
       </div>
@@ -105,23 +105,23 @@ export function ProgramaCripto() {
 
 export function InscripcionCripto() {
   return (
-    <section className={`tbs-grid-blue ${tradingStyles.inscripcion}`} id="inscripcion">
+    <section className={`${tradingStyles.inscripcion}`} id="inscripcion">
       <div className={tradingStyles.contenedor}>
         <div className={tradingStyles.inscripcionCabecera}>
           <div>
-            <Etiqueta tono="blanco">Empieza cuando quieras</Etiqueta>
+            <Etiqueta>Empieza cuando quieras</Etiqueta>
             <TituloCripto />
           </div>
           <div className={tradingStyles.precios}>
             <article>
               <div><span>12 meses</span><span>Aplazame</span></div>
               <strong>{cursoCripto.mensual}</strong>
-              <BotonPack href="#informacion" tono="verde">Inscribirme hoy</BotonPack>
+              <BotonPack href="#informacion">Inscribirme hoy</BotonPack>
             </article>
             <article>
               <div><span>Pago único</span><span>Garantía 15 días</span></div>
               <strong>{cursoCripto.completo}</strong>
-              <BotonPack href="#informacion" tono="verde">Inscribirme hoy</BotonPack>
+              <BotonPack href="#informacion">Inscribirme hoy</BotonPack>
             </article>
           </div>
         </div>
@@ -153,8 +153,8 @@ export function ClaseGratisCripto({ fechaInicial }: { fechaInicial: string }) {
               />
             </video>
           </div>
-          <article className={`${tradingStyles.claseFormulario} ${styles.claseFormularioCripto}`}>
-            <Etiqueta tono="lima">Plazas disponibles</Etiqueta>
+          <article className={tradingStyles.claseFormulario}>
+            <Etiqueta>Plazas disponibles</Etiqueta>
             <h3>Aprende Cripto<br />desde cero</h3>
             <p>Aprende una forma estructurada de analizar oportunidades, gestionar el riesgo y empezar a invertir, incluso con poco.</p>
             <ClaseGratisDetalles />
@@ -183,8 +183,8 @@ export function BarraCripto() {
           <p>Curso de <em>Cripto</em></p>
         </div>
         <div className={packStyles.barraAcciones}>
-          <BotonPack href="#inscripcion" tono="blanco">Inscríbete hoy</BotonPack>
-          <BotonPack href="#informacion" tono="cristal">Solicita información</BotonPack>
+          <BotonPack href="#inscripcion">Inscríbete hoy</BotonPack>
+          <BotonPack href="#informacion" tono="borde">Solicita información</BotonPack>
         </div>
       </div>
     </aside>

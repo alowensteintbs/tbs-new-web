@@ -11,7 +11,6 @@ import {
   InscripcionFinanzas,
   ProgramaFinanzas,
 } from "./finanzas-personales-sections";
-import styles from "./finanzas-personales.module.css";
 
 export function FinanzasPersonalesPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function FinanzasPersonalesPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroFinanzas />

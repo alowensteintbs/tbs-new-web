@@ -11,7 +11,6 @@ import {
   InscripcionEip,
   ProgramaEip,
 } from "./eip-sections";
-import styles from "./eip.module.css";
 
 export function EipPage() {
   const fechaInicial = new Date().toLocaleDateString("en-CA", {
@@ -19,7 +18,7 @@ export function EipPage() {
   });
 
   return (
-    <div className={`${packStyles.pagina} ${styles.pagina}`}>
+    <div className={packStyles.pagina}>
       <SiteHeader />
       <main>
         <HeroEip />

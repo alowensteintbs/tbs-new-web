@@ -5,14 +5,15 @@
   gap: 32px;
   margin-top: 80px;
   padding: 30px 34px;
-  border-radius: 28px;
-  background: #efeff0;
+  border: 1px solid var(--pack-linea-clara);
+  border-radius: 16px;
+  background: #fff;
 }
 
 .resultados > p {
   padding-left: 20px;
-  border-left: 4px solid #066cff;
-  color: #066cff;
+  border-left: 2px solid var(--pack-rosa);
+  color: var(--pack-tinta);
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(22px, 2.2vw, 34px);
   font-weight: 600;
@@ -28,9 +29,9 @@
 
 .cifras article {
   min-width: 170px;
-  border-radius: 18px;
+  border-radius: 12px;
   padding: 14px 16px;
-  background: #fff;
+  background: var(--pack-zinc-100);
 }
 
 .cifras span {

@@ -9,7 +9,7 @@ export function PresentacionSection() {
       <div className={styles.contenedor}>
         <div className={styles.hero}>
           <div>
-            <Etiqueta tono="lima">Plazas abiertas</Etiqueta>
+            <Etiqueta>Plazas abiertas</Etiqueta>
             <TituloPack principal />
             <FormatoCurso />
           </div>
@@ -36,7 +36,7 @@ export function PresentacionSection() {
             </div>
             <div className={styles.accionesResumen}>
               <BotonPack href="#inscripcion">Inscribirme ahora</BotonPack>
-              <BotonPack href="#informacion" tono="cristal">
+              <BotonPack href="#informacion" tono="borde">
                 Solicitar información
               </BotonPack>
             </div>
@@ -52,7 +52,7 @@ export function PresentacionSection() {
         className={styles.video}
       />
       <div className={styles.verPrograma}>
-        <BotonPack href="#programa" tono="rosa">
+        <BotonPack href="#programa">
           Descargar programa <span aria-hidden="true">↓</span>
         </BotonPack>
       </div>
@@ -77,10 +77,10 @@ export function BarraInscripcion() {
           </p>
         </div>
         <div className={styles.barraAcciones}>
-          <BotonPack href="#inscripcion" tono="blanco">
+          <BotonPack href="#inscripcion">
             Inscríbete hoy
           </BotonPack>
-          <BotonPack href="#informacion" tono="cristal">
+          <BotonPack href="#informacion" tono="borde">
             Solicita información
           </BotonPack>
         </div>
