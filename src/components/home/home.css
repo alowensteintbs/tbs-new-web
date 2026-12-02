@@ -53,12 +53,13 @@
   }
 }
 
+/* Las variantes de la home cambian estos fondos con --tbs-claro / --tbs-oscuro. */
 .tbs-grid-light {
-  background-color: #fff;
+  background-color: var(--tbs-claro, #fff);
 }
 
 .tbs-grid-dark {
-  background-color: #0d0d0f;
+  background-color: var(--tbs-oscuro, #0d0d0f);
 }
 
 .tbs-testimonial-player {
@@ -101,3 +102,21 @@
   display: none;
 }
 
+
+/* Propuestas de rediseño: la recomendación del buscador entra con un fundido corto. */
+.tbs-aparecer {
+  animation: tbs-aparecer 260ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes tbs-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tbs-aparecer {
+    animation: none;
+  }
+}
