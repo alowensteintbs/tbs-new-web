@@ -19,11 +19,11 @@ Esta no es la Next.js que conocés. **Antes de escribir, leé la guía relevante
 
 ## Tu superficie
 
-- **Datos** — `prisma/schema.prisma` (modelos: `User`, `Page`, `SiteSetting`, `Redirect`, `Currency`, `Category`, `Product`, `ProductImage`, `ProductPrice`, `PaymentGateway`, `GatewayCurrency`, `Customer`, `Order`, `OrderItem`). Migraciones en `prisma/migrations/`, seed en `prisma/seed.ts` (carga env vía `prisma/load-env.ts`).
+- **Datos** — `prisma/schema.prisma` (modelos: `User`, `SiteSetting`, `Redirect`, `Currency`, `Category`, `Product`, `ProductImage`, `ProductPrice`, `PaymentGateway`, `GatewayCurrency`, `Customer`, `Order`, `OrderItem`). Migraciones en `prisma/migrations/`, seed en `prisma/seed.ts` (carga env vía `prisma/load-env.ts`).
 - **Auth** — `src/lib/auth/session.ts` (create/verify/delete, JWT `jose`, cookie `tbs_session`), `src/lib/auth/dal.ts` (`getSession`/`getUser` con `React.cache`). Roles `SUPERADMIN|ADMIN|COMERCIAL`.
 - **Catálogo** — `src/lib/catalog.ts` (queries de producto/detalle), resolución de moneda `src/lib/currency-resolver.ts`.
 - **Pagos** — `src/lib/payments/`: `types.ts` (interface `PaymentAdapter`), `index.ts` (registry de adapters), `providers.ts` (campos de credenciales por proveedor), `adapters/` (`manual.ts`, …), `checkout.ts` (`getGatewaysForCurrency`, `generateOrderNumber`, `readGatewayConfig`). Secretos cifrados con AES-256-GCM en `src/lib/crypto.ts`.
-- **Server actions / API** — acciones en cada módulo del panel; API en `src/app/admin/api/` (`generate`, `upload`) y `src/app/api/`.
+- **Server actions / API** — acciones en cada módulo del panel; API en `src/app/admin/api/upload` y `src/app/api/`.
 
 ## Contratos internos que NO rompés sin querer
 
@@ -31,7 +31,6 @@ Esta no es la Next.js que conocés. **Antes de escribir, leé la guía relevante
 - **Registry de pagos**: agregar un proveedor = entrada en `providers.ts` + adapter que implementa `PaymentAdapter` + registro en `index.ts`. **Sin migración** (`provider` es string libre / `@unique`). Un proveedor real (p. ej. Stripe) necesita además su **webhook** que marque `Order` → PAID.
 - **Secretos cifrados**: `config` de gateway se guarda cifrado y **nunca** se envía el secreto al cliente en edición; blank-on-edit conserva el valor guardado. Respetá `crypto.ts`.
 - **Transiciones de `Order`**: PENDING → PAID → FULFILLED/etc. (`updateOrderStatus` estampa `paidAt`). Meta compartida en `orders/_lib/status.ts`.
-- **Pipeline Figma**: si tocás `figma-clone.ts` / la ruta `generate`, recordá que regenerar **sobreescribe** `src/generated/pages/<slug>.tsx` y `public/generated/<slug>/`. La fidelidad visual es de `tbs-designer`; coordiná.
 
 ## Cómo trabajás
 
@@ -49,6 +48,6 @@ Esta no es la Next.js que conocés. **Antes de escribir, leé la guía relevante
 ## Resumen final que entregás
 
 - Qué cambiaste y por qué (archivos:línea).
-- Si tocaste un **contrato interno** (pricing server-side, registry de pagos, secretos, transiciones de Order, pipeline Figma), decílo explícito.
+- Si tocaste un **contrato interno** (pricing server-side, registry de pagos, secretos, transiciones de Order), decílo explícito.
 - Resultado de lint/build (pegá lo relevante; si algo falla, decilo).
 - Migraciones/seed pendientes y qué NO probaste / queda para verificar.

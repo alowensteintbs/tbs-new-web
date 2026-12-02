@@ -13,7 +13,7 @@ TBS (Traders Business School) está construyendo un e-commerce propio en Next.js
 - **Next.js 16.2.7** (App Router, React Compiler activo) · **React 19** · **TypeScript strict**
 - **Tailwind v4** (import en `src/app/globals.css`, sin `tailwind.config`; theme vía `@theme inline`)
 - **Prisma v7** con driver adapter **`@prisma/adapter-mariadb`** sobre **MySQL/MariaDB**
-- **zod** (validación) · **jose** (JWT de sesión) · **bcryptjs** (hash) · **@anthropic-ai/sdk** · **shiki**
+- **zod** (validación) · **jose** (JWT de sesión) · **bcryptjs** (hash) · **Stripe**
 
 ## Convenciones que rompen con tu training data (CRÍTICO)
 
@@ -25,16 +25,16 @@ TBS (Traders Business School) está construyendo un e-commerce propio en Next.js
 
 ## Mapa del código
 
-- `src/app/(public)/` — tienda: `[slug]` (páginas generadas), `products/[slug]`, `checkout/[productId]`, `orders/[number]`.
-- `src/app/admin/(panel)/` — panel: `dashboard`, `products`, `categories`, `currencies`, `gateways`, `orders`, `pages`, `redirects`.
-- `src/app/admin/api/` — `generate` (Figma→React), `upload`.
-- `src/lib/` — `db.ts`, `auth/` (`session.ts`, `dal.ts`), `payments/` (registry + adapters), `catalog.ts`, `seo.ts`, `crypto.ts` (AES-256-GCM), `figma-clone.ts`, `page-files.ts`, `currency-resolver.ts`, `settings.ts`, `storage.ts` (uploads a disco local), `email/`.
-- `src/components/` — `ui/`, `catalog/`, `seo/`. `src/app/admin/_components/` — chrome del panel.
+- `src/app/(public)/` — tienda: home, landings de producto (`products/<landing>`), `clases-gratis`, `guias-gratis`, `plataforma-ia`, `descuento-*`, páginas legales, `checkout/[productId]`, `orders/[id]`.
+- `src/app/admin/(panel)/` — panel: `dashboard`, `products`, `categories`, `currencies`, `gateways`, `orders`, `order-bumps`, `descuentos`, `reportes`, `redirects`, entre otros.
+- `src/app/admin/api/upload` (subida de imágenes) · `src/app/api/` (`payments`, `hubspot`, `calendly`, `redirects`).
+- `src/lib/` — `db.ts`, `auth/` (`session.ts`, `dal.ts`), `payments/` (registry + adapters), `catalog.ts`, `crypto.ts` (AES-256-GCM), `product-landings.ts`, `currency-resolver.ts`, `settings.ts`, `storage.ts` (uploads a disco local), `email/`.
+- `src/components/` — `home/`, `layout/` (`SiteHeader`), `descuento/`, `legal/`, `ui/`, `catalog/`, `seo/`. `src/app/admin/_components/` — chrome del panel.
 - `prisma/schema.prisma` · migraciones en `prisma/migrations/` · seed en `prisma/seed.ts`.
 
-## Pipeline Figma → página (distintivo del proyecto)
+## Sistema visual de la tienda
 
-Las páginas de marketing se **clonan** desde Figma de forma **determinística** (no reconstrucción por LLM): `src/lib/figma-clone.ts` camina el árbol de nodos y emite un `.tsx` con posición absoluta + estilos inline; los assets van a `public/generated/<slug>/`. El código se escribe en `src/generated/pages/<slug>.tsx` (`src/lib/page-files.ts`) y el registro vive en el modelo `Page`. La ruta pública `(public)/[slug]/page.tsx` importa el módulo generado si la página está `PUBLISHED`.
+Las páginas públicas se maquetan a mano en componentes React. La home rediseñada es la referencia visual: paleta tinta + magenta, fondos lisos, radios contenidos y etiquetas de sección en mayúsculas. Las reglas están en **`docs/sistema-visual.md`**: leelo antes de tocar cualquier página pública. Las landings de producto comparten la base de `products/pack-premium/_components/` (`pack-premium.module.css` y sus secciones).
 
 ## Pagos (registry, sin migración por proveedor)
 
@@ -57,5 +57,5 @@ Selección de gateway automática por moneda (`Currency.countryCodes`). Proveedo
 
 Este repo define tres subagentes en `.claude/agents/`:
 - **`tbs-pm`** — descompone features, define criterios de aceptación, evalúa impacto. No escribe código de producción.
-- **`tbs-designer`** — frontend/UI de la tienda pública, componentes, Tailwind y el pipeline Figma→React.
+- **`tbs-designer`** — frontend/UI de la tienda pública, componentes, Tailwind y el sistema visual (`docs/sistema-visual.md`).
 - **`tbs-dev`** — backend/full-stack: Prisma, server actions, API routes, auth, pagos, catálogo/pedidos.

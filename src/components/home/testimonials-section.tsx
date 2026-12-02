@@ -22,8 +22,8 @@ function SocialIcon({ type }: { type: "instagram" | "tiktok" | "youtube" }) {
 }
 
 /* Opiniones publicadas en Trustpilot, las mismas que muestra la landing de
-   oferta. El reproductor de audio (testimonials-carousel) queda sin usar hasta
-   tener grabaciones reales de alumnos. */
+   oferta. El reproductor de audio anterior se retiró: recuperarlo del
+   historial de git cuando haya grabaciones reales de alumnos. */
 const opiniones = [
   {
     titulo: "Era un mundo totalmente desconocido…",
