@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { HomeButton } from "./home-button";
 
 const nivelOptions = [
@@ -145,10 +144,10 @@ export function SimulatorCard({ title, options, totalSteps }: SimulatorCardProps
 
   if (isResultStep && recommendedCourse) {
     return (
-      <div className="simulator-result mx-auto flex w-full max-w-[726px] flex-col gap-8 rounded-[28px] bg-tbs-green-500/15 p-5 text-white backdrop-blur-[8px] xl:h-[300px] xl:flex-row">
+      <div className="simulator-result mx-auto flex w-full max-w-[726px] flex-col gap-8 rounded-[16px] border border-white/10 bg-tbs-surface p-5 text-white backdrop-blur-[8px] xl:h-[300px] xl:flex-row">
         <div className="flex flex-col justify-between gap-8 xl:w-[232px] xl:shrink-0">
           <div className="flex flex-col gap-1.5">
-            <p className="font-space text-[28px] font-bold leading-[22px] tracking-[-0.02em] text-tbs-green-500">
+            <p className="font-space text-[28px] font-bold leading-[22px] tracking-[-0.02em] text-tbs-magenta">
               Tu curso es
             </p>
             <h3 className={`whitespace-pre-line font-playfair font-normal italic tracking-[-0.04em] text-[#f7f7f7] ${recommendedCourse.displayName.includes("\n") ? "text-[52px] leading-[48px]" : "text-[62px] leading-[56px]"}`}>
@@ -158,8 +157,8 @@ export function SimulatorCard({ title, options, totalSteps }: SimulatorCardProps
           <div className="flex flex-col gap-1.5">
             <HomeButton
               href={recommendedCourse.freeHref}
-              variant="green"
-              className="h-8 w-full rounded-[24px] px-3 py-2 text-sm font-extrabold leading-4 text-tbs-green-900 shadow-none"
+              variant="magenta"
+              className="h-8 w-full rounded-[24px] px-3 py-2 text-sm font-extrabold leading-4"
             >
               Ver clase gratis
             </HomeButton>
@@ -182,13 +181,7 @@ export function SimulatorCard({ title, options, totalSteps }: SimulatorCardProps
           <ul className="flex flex-col gap-6 text-xs leading-[14px] xl:flex-1 xl:justify-between xl:gap-0 xl:pt-[26.35px]">
             {recommendedCourse.reasons.map((reason) => (
               <li key={reason} className="flex items-center gap-1.5">
-                <Image
-                  src="/home/simulator/flecha.svg"
-                  alt=""
-                  width={18}
-                  height={15}
-                  className="h-[14.32px] w-[17.59px] shrink-0"
-                />
+                <span aria-hidden="true" className="shrink-0 font-space text-sm font-bold text-tbs-magenta">→</span>
                 <span>{reason}</span>
               </li>
             ))}
@@ -199,10 +192,10 @@ export function SimulatorCard({ title, options, totalSteps }: SimulatorCardProps
   }
 
   return (
-    <div className="mx-auto w-full max-w-[726px] rounded-[28px] bg-[rgba(17,224,127,0.15)] p-5 backdrop-blur-sm">
+    <div className="mx-auto w-full max-w-[726px] rounded-[16px] border border-white/10 bg-tbs-surface p-5 backdrop-blur-sm">
       <div>
-        <p className="mb-3 font-raleway text-base font-bold leading-4 text-tbs-green-500">{currentTitle}</p>
-        <div className="flex flex-col gap-[7px]">
+        <p className="mb-3 font-raleway text-base font-bold leading-4 text-tbs-magenta">{currentTitle}</p>
+        <div className="flex flex-col gap-2">
           {currentOptions.map((option, index) => {
             const selected = index === selectedIndex;
             return (
@@ -217,8 +210,8 @@ export function SimulatorCard({ title, options, totalSteps }: SimulatorCardProps
                   else setSelectedTradingStyle(index);
                 }}
                 className={selected
-                  ? "flex h-[30px] cursor-pointer items-center rounded-lg border border-tbs-green-500 bg-tbs-green-900 px-2 text-left font-raleway text-sm leading-4 text-white xl:h-8 xl:text-base"
-                  : "flex h-[30px] cursor-pointer items-center rounded-lg border border-tbs-green-900 bg-black/30 px-2 text-left font-raleway text-sm leading-4 text-white transition-colors hover:border-tbs-green-500 hover:bg-tbs-green-900/60 xl:h-8 xl:text-base"}
+                  ? "flex min-h-11 cursor-pointer items-center rounded-lg border border-tbs-magenta bg-tbs-magenta/20 px-3 py-2 text-left font-raleway text-sm leading-5 text-white xl:text-base"
+                  : "flex min-h-11 cursor-pointer items-center rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-left font-raleway text-sm leading-5 text-white transition-colors hover:border-white/40 hover:bg-white/5 xl:text-base"}
               >
                 {option}
               </button>
@@ -228,16 +221,16 @@ export function SimulatorCard({ title, options, totalSteps }: SimulatorCardProps
       </div>
 
       <div className="mt-3 flex h-8 items-center gap-3">
-        <span className="font-raleway text-base leading-4 tracking-[3.2px] text-tbs-green-500">{Math.min(currentStep, totalSteps - 1)}/{totalSteps}</span>
-        <span className="h-px min-w-0 flex-1 bg-[length:100%_100%]" style={{ backgroundImage: "url('/home/progreso.svg')" }} aria-hidden="true" />
-        <HomeButton disabled={currentStep === 1} onClick={() => setCurrentStep((step) => step - 1)} variant="navigation" className="h-8 cursor-pointer px-4 text-base leading-4 disabled:cursor-not-allowed">Volver</HomeButton>
+        <span className="font-raleway text-base leading-4 tracking-[3.2px] text-tbs-magenta">{Math.min(currentStep, totalSteps - 1)}/{totalSteps}</span>
+        <span className="h-px min-w-0 flex-1 bg-white/15" aria-hidden="true" />
+        <HomeButton disabled={currentStep === 1} onClick={() => setCurrentStep((step) => step - 1)} variant="navigation" className="h-8 cursor-pointer px-4 text-base leading-4 text-[#d4d4d8] disabled:cursor-not-allowed disabled:text-white/30">Volver</HomeButton>
         <HomeButton
           disabled={selectedIndex === null}
           onClick={() => {
             if (currentStep < 5) setCurrentStep((step) => step + 1);
           }}
-          variant="green"
-          className="h-8 cursor-pointer px-4 text-base leading-4 disabled:cursor-not-allowed"
+          variant="magenta"
+          className="h-8 cursor-pointer px-4 text-base leading-4 disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40"
         >
           Siguiente
         </HomeButton>

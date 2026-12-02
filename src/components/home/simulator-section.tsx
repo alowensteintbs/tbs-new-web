@@ -12,23 +12,16 @@ const options = [
 export function SimulatorSection() {
   return (
     <section id="formacion" className="tbs-grid-dark relative flex min-h-[714px] w-full justify-center overflow-hidden px-4 py-[120px] xl:min-h-[844px] xl:px-10 xl:py-40">
-      <div
-        className="simulator-glow pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 48% 58% at 50% 100%, rgba(17,224,127,0.4) 0%, rgba(17,224,127,0) 80%)",
-        }}
-      />
 
       <div className="relative z-10 flex w-full max-w-[361px] flex-col gap-7 xl:max-w-[726px]">
         <div className="flex flex-col items-start gap-[18px]">
           <div>
-            <SectionBadge tone="green">Formación personalizada</SectionBadge>
-            <h2 className="mt-[18px] whitespace-nowrap font-space text-[clamp(32px,10.18vw,40px)] font-bold leading-10 tracking-[-0.8px] text-tbs-green-200 xl:text-[82px] xl:leading-[80px] xl:tracking-[-1.64px]">
+            <SectionBadge>Formación personalizada</SectionBadge>
+            <h2 className="mt-[18px] whitespace-nowrap font-space text-[clamp(32px,10.18vw,40px)] font-bold leading-10 tracking-[-0.8px] text-[#f7f7f7] xl:text-[64px] xl:leading-[64px] xl:tracking-[-1.6px]">
               Tu situación actual
             </h2>
           </div>
-          <p className="font-raleway text-base leading-4 text-white">
+          <p className="font-raleway text-base leading-6 text-white">
             Vamos a establecer tu situación
           </p>
         </div>
@@ -40,7 +33,7 @@ export function SimulatorSection() {
           totalSteps={4}
         />
 
-        <p className="font-raleway text-xs font-semibold leading-3 text-tbs-green-500">
+        <p className="font-raleway text-xs font-semibold leading-3 text-[#a1a1aa]">
           * Datos de rentabilidad basados en históricos
         </p>
       </div>

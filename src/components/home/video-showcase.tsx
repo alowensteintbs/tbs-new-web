@@ -35,8 +35,8 @@ export function VideoShowcase({
   className?: string;
 }) {
   return (
-    <section className={`flex h-[521px] w-full flex-col gap-[10px] rounded-[40px] bg-white/10 p-2 backdrop-blur-sm xl:h-auto xl:gap-5 ${className}`}>
-      <div className="relative h-[477px] w-full shrink-0 overflow-hidden rounded-[32px] xl:h-auto xl:aspect-[1424/801]">
+    <section className={`flex h-[521px] w-full flex-col gap-[10px] rounded-[24px] bg-white/10 p-2 backdrop-blur-sm xl:h-auto xl:gap-5 ${className}`}>
+      <div className="relative h-[477px] w-full shrink-0 overflow-hidden rounded-[16px] xl:h-auto xl:aspect-[1424/801]">
         <YoutubeVideoEmbed poster={poster} />
       </div>
       {showPartners && <PartnersStrip />}

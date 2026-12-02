@@ -24,7 +24,7 @@ const STACK_HEIGHT = CARD_HEIGHT + MAX_DEPTH * EDGE_PEEK;
 
 function MobileEcosystemCard({ logo, logoAlt, logoWidth, logoHeight, title, description }: EcosystemCardData) {
   return (
-    <article className="flex h-[380px] flex-col justify-between rounded-[24px] border-0 border-b-[3px] border-b-[#0066ff] bg-[#f0f0f0] p-6">
+    <article className="flex h-[380px] flex-col justify-between rounded-[24px] border-0 border-b-[3px] border-b-tbs-ink bg-[#f0f0f0] p-6">
       <div className="order-2 mt-12">
         <h3 className="font-space text-2xl font-bold leading-5 text-[#323436]">{title}</h3>
         <p className="mt-3 font-space text-xl leading-6 tracking-[-0.4px] text-[#323436]">{description}</p>

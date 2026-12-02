@@ -1,5 +1,6 @@
 import "@/components/home/home.css";
 import type { Metadata } from "next";
+import { CatalogSection } from "@/components/home/catalog-section";
 import { EcosystemSection } from "@/components/home/ecosystem-section";
 import { AppFooterSection } from "@/components/home/app-footer-section";
 import { FreeCoursesSection } from "@/components/home/free-courses-section";
@@ -20,7 +21,7 @@ export default function HomePage() {
   return (
     <main className="min-w-0 overflow-clip bg-[#0d0d0f]">
       <SiteHeader />
-      <div className="tbs-grid-light relative z-10 flex min-h-[1226px] flex-col rounded-b-[36px] pb-1 pt-10 shadow-[0_24px_9.2px_rgba(0,0,0,0.8)] xl:h-auto xl:min-h-[1753px] xl:gap-[60px] xl:pb-3 xl:pt-[60px]">
+      <div className="tbs-grid-light relative z-10 flex min-h-[1226px] flex-col rounded-b-[20px] pb-1 pt-10 xl:h-auto xl:gap-[60px] xl:pb-3 xl:pt-[60px]">
         <Hero />
         <VideoShowcase />
       </div>
@@ -29,15 +30,17 @@ export default function HomePage() {
         <SimulatorSection />
       </div>
 
-      <div className="overflow-clip rounded-[36px] bg-[#0066ff]">
+      <div className="overflow-clip rounded-[20px] bg-[#0d0d0f]">
         <EcosystemSection />
         <LearningSection />
       </div>
 
+      <CatalogSection />
+
       <TestimonialsSection />
       <MentorsSection />
-      <div className="tbs-grid-dark overflow-hidden rounded-[36px]">
-        <FreeCoursesSection />
+      <FreeCoursesSection light className="!h-auto bg-[#f4f4f5] pb-20 xl:!pt-[120px] xl:pb-[120px]" />
+      <div className="tbs-grid-dark overflow-hidden rounded-t-[20px]">
         <AppFooterSection />
       </div>
     </main>

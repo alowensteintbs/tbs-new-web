@@ -75,7 +75,7 @@ function EcosystemCard({
     <article
       data-ecosystem-card={tall ? "tall" : "wide"}
       className={cn(
-        "flex min-h-[220px] flex-col justify-between rounded-[24px] border-0 border-b-[3px] border-b-[#0066ff] bg-[#f0f0f0] p-6 max-md:h-[380px]",
+        "flex min-h-[220px] flex-col justify-between rounded-[24px] border-0 border-b-[3px] border-b-tbs-ink bg-[#f0f0f0] p-6 max-md:h-[380px]",
         tall ? "xl:h-[445px]" : "xl:min-h-0 xl:h-[143px] xl:flex-row",
       )}
     >
@@ -84,7 +84,7 @@ function EcosystemCard({
         <p
           className={cn(
             "mt-3 font-space text-xl leading-6 tracking-[-0.4px] text-[#323436]",
-            !tall && "xl:leading-5",
+            !tall && "xl:leading-[22px]",
           )}
         >
           {description}
@@ -114,15 +114,15 @@ export function EcosystemSection({ variant = "home" }: { variant?: "home" | "pla
     : CARDS;
 
   return (
-    <section data-variant={variant} className="tbs-grid-light relative z-10 rounded-[36px] px-4 py-20 md:flex md:items-center md:px-10 xl:h-[1132px] xl:py-0">
+    <section data-variant={variant} className="tbs-grid-light relative z-10 rounded-[20px] px-4 py-20 md:flex md:items-center md:px-10 xl:h-[1132px] xl:py-0">
       <div className="mx-auto w-full max-w-[1200px]">
         <header className="max-w-[998px] md:w-full xl:w-[998px]">
-          <h2 className="font-space text-5xl font-bold leading-[0.98] tracking-[-1px] text-tbs-ink md:text-[64px] md:leading-[0.98] md:tracking-[-1.28px] xl:text-[82px] xl:leading-[80px] xl:tracking-[-1.64px]">
+          <h2 className="font-space text-5xl font-bold leading-[0.98] tracking-[-1px] text-tbs-ink md:text-[64px] md:leading-[0.98] md:tracking-[-1.28px] xl:text-[64px] xl:leading-[64px] xl:tracking-[-1.6px]">
             Más que una escuela,
             <br />
             un ecosistema financiero.
           </h2>
-          <p className="mt-[18px] max-w-[635px] font-raleway text-lg leading-5 text-tbs-ink md:text-xl">
+          <p className="mt-[18px] max-w-[635px] font-raleway text-lg leading-7 text-tbs-ink md:text-xl md:leading-8">
             Trabajamos junto a entidades referentes del sector para ofrecer una formación práctica,
             actualizada y conectada con la realidad.
           </p>

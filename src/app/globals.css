@@ -27,6 +27,13 @@
   --color-tbs-blue-200: #b0d0ff;
   --color-tbs-blue-600: #005de8;
 
+  /* Sistema visual 2026 (tinta + magenta): superficies de la tienda pública. */
+  --color-tbs-ink-900: #17161a;
+  --color-tbs-surface: #29282e;
+  --color-tbs-paper: #efeff1;
+  --color-tbs-card: #fafafa;
+  --color-tbs-magenta-600: #e0003f;
+
   --color-tbs-ink: #1f1e23;
   --color-tbs-black: #121214;
   --color-tbs-magenta: #ff0a54;

@@ -24,22 +24,22 @@ function LearningCard({ icon, iconAlt, title, description, className, children, 
   return (
     <details
       className={cn(
-        "group relative flex min-h-[136px] min-w-0 flex-col overflow-hidden rounded-[28px] bg-tbs-blue-600 p-5 open:min-h-[265px] xl:min-h-[265px]",
+        "group relative flex min-h-[136px] min-w-0 flex-col overflow-hidden rounded-[16px] border border-white/10 bg-tbs-surface p-5 open:min-h-[265px] xl:min-h-[265px]",
         className,
       )}
     >
       <summary aria-label={`Ver más sobre ${title}`} className="flex flex-1 cursor-pointer list-none flex-col [&::-webkit-details-marker]:hidden xl:pointer-events-none">
         <LearningIcon src={icon} alt={iconAlt} />
         <div className={cn(children ? "mt-auto pt-6 xl:mt-6 xl:pt-0" : "mt-auto pt-6", textClassName)}>
-          <h3 className="max-w-[235px] font-space text-base font-bold leading-4 tracking-[-0.32px] text-tbs-blue-100 xl:max-w-none xl:text-xl xl:leading-5 xl:tracking-[-0.4px]">{title}</h3>
-          <p className="mt-3 hidden font-space text-sm font-normal leading-4 tracking-[-0.28px] text-tbs-blue-200 group-open:block xl:block xl:text-xl xl:leading-5 xl:tracking-[-0.4px]">{description}</p>
+          <h3 className="max-w-[235px] font-space text-base font-bold leading-4 tracking-[-0.32px] text-[#f7f7f7] xl:max-w-none xl:text-xl xl:leading-5 xl:tracking-[-0.4px]">{title}</h3>
+          <p className="mt-3 hidden font-space text-sm font-normal leading-4 tracking-[-0.28px] text-[#c4c4cc] group-open:block xl:block xl:text-xl xl:leading-5 xl:tracking-[-0.4px]">{description}</p>
         </div>
-        <span className="absolute bottom-5 right-5 grid size-[18px] place-items-center rounded-full bg-white font-sans text-[16px] font-bold leading-none text-[#0066ff] xl:hidden">
+        {children && <div className="hidden group-open:block xl:block">{children}</div>}
+        <span className="absolute bottom-5 right-5 grid size-[18px] place-items-center rounded-full bg-white font-sans text-[16px] font-bold leading-none text-tbs-ink xl:hidden">
           <span className="group-open:hidden">+</span>
           <span className="hidden group-open:block">−</span>
         </span>
       </summary>
-      {children && <div className="hidden group-open:block xl:block">{children}</div>}
     </details>
   );
 }
@@ -53,7 +53,7 @@ function PracticeCard() {
   ];
 
   return (
-    <article className="order-1 relative flex min-h-[538.667px] overflow-hidden rounded-[28px] p-5 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+    <article className="order-1 relative flex min-h-[538.667px] overflow-hidden rounded-[16px] p-5 xl:col-start-2 xl:row-span-2 xl:row-start-1">
       <Image
         src="/home/learning/aprender-haciendo.jpg"
         alt="Profesor de Traders Business School"
@@ -62,18 +62,18 @@ function PracticeCard() {
         sizes="(min-width: 1280px) 395px, calc(100vw - 32px)"
         className="absolute left-[-8.097%] top-[-26.206%] h-[126.571%] w-[115.182%] max-w-none object-fill"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,93,232,0)_38.825%,#005de8_70.649%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(41,40,46,0)_38.825%,#29282e_70.649%)]" />
       <div className="relative z-10 mt-auto w-full max-w-[325px]">
         <LearningIcon src="/home/learning/icon-practice.svg" />
-        <h3 className="mt-6 font-space text-xl font-bold leading-5 tracking-[-0.4px] text-tbs-blue-100">
+        <h3 className="mt-6 font-space text-xl font-bold leading-5 tracking-[-0.4px] text-[#f7f7f7]">
           Aprende haciendo
         </h3>
-        <p className="mt-3 font-space text-xl leading-5 tracking-[-0.4px] text-tbs-blue-200">
+        <p className="mt-3 font-space text-xl leading-5 tracking-[-0.4px] text-[#c4c4cc]">
           Combinamos teoría, práctica y simulación real para que pongas en acción cada concepto.
         </p>
         <ul className="mt-6 space-y-0.5">
           {details.map((detail) => (
-            <li key={detail} className="font-space text-base leading-5 tracking-[-0.32px] text-tbs-blue-200">
+            <li key={detail} className="font-space text-base leading-5 tracking-[-0.32px] text-[#c4c4cc]">
               <span aria-hidden="true" className="mr-2 inline-block w-[5px]">›</span>{detail}
             </li>
           ))}
@@ -85,11 +85,11 @@ function PracticeCard() {
 
 export function LearningSection() {
   return (
-    <section id="metodo" aria-labelledby="metodo-titulo" data-figma-node="7767:80336" className="tbs-grid-blue px-4 py-20 xl:min-h-[1432px] xl:px-10 xl:py-[120px]">
+    <section id="metodo" aria-labelledby="metodo-titulo" data-figma-node="7767:80336" className="tbs-grid-dark px-4 py-20 xl:px-10 xl:py-[120px]">
       <div className="mx-auto w-full max-w-[1200px]">
         <header>
-          <SectionBadge tone="blue">El objetivo es construir un método</SectionBadge>
-          <h2 id="metodo-titulo" className="mt-10 max-w-[989.64px] font-space text-5xl font-bold leading-[0.98] tracking-[-1px] text-tbs-blue-100 xl:text-[82px] xl:leading-[68px] xl:tracking-[-1.64px]">
+          <SectionBadge>El objetivo es construir un método</SectionBadge>
+          <h2 id="metodo-titulo" className="mt-10 max-w-[989.64px] font-space text-5xl font-bold leading-[0.98] tracking-[-1px] text-[#f7f7f7] xl:text-[64px] xl:leading-[60px] xl:tracking-[-1.6px]">
             Nuestra forma de enseñar marca la diferencia.
           </h2>
           <p className="mt-[60px] max-w-[895px] font-space text-xl leading-7 text-[#f7f7f7] xl:text-[22px]">
@@ -113,7 +113,14 @@ export function LearningSection() {
             textClassName="max-w-[325px]"
             className="order-4 xl:col-start-1 xl:row-span-2 xl:row-start-2"
           >
-            <div className="tbs-mini-grid mt-6 h-[262.667px] w-full max-w-[344px] shrink-0 rounded-2xl bg-black" />
+            <Image
+              src="/plataforma-ia/asistente.png"
+              alt="Conversación con el asistente de inversión de inteligencia artificial"
+              width={610}
+              height={506}
+              sizes="(min-width: 1280px) 355px, calc(100vw - 72px)"
+              className="mt-6 h-[262.667px] w-full shrink-0 rounded-2xl bg-black object-cover object-left-top"
+            />
           </LearningCard>
 
           <PracticeCard />

@@ -44,10 +44,10 @@ function SkipIcon({ direction }: { direction: "previous" | "next" }) {
 
 function PlayIcon({ playing }: { playing: boolean }) {
   if (playing) {
-    return <span className="flex gap-1" aria-hidden="true"><span className="h-4 w-1.5 bg-[#ffbe0a]" /><span className="h-4 w-1.5 bg-[#ffbe0a]" /></span>;
+    return <span className="flex gap-1" aria-hidden="true"><span className="h-4 w-1.5 bg-white" /><span className="h-4 w-1.5 bg-white" /></span>;
   }
 
-  return <span className="h-0 w-0 border-y-[9px] border-y-transparent border-l-[14px] border-l-[#ffbe0a]" aria-hidden="true" />;
+  return <span className="h-0 w-0 border-y-[9px] border-y-transparent border-l-[14px] border-l-white" aria-hidden="true" />;
 }
 
 function TestimonialCard({ testimonial, isActive, isPlaying, currentTime, duration, onSelect }: {
@@ -64,7 +64,7 @@ function TestimonialCard({ testimonial, isActive, isPlaying, currentTime, durati
 
   return (
     <article
-      className={`h-[203px] w-[425px] shrink-0 cursor-pointer rounded-[32px] bg-[#1f1e23] p-6 shadow-[0_8px_0_rgb(0_0_0_/_25%)] transition-opacity ${isActive ? "opacity-100" : "opacity-80 hover:opacity-100"}`}
+      className={`h-[203px] w-[425px] shrink-0 cursor-pointer rounded-[16px] bg-[#1f1e23] p-6 transition-opacity ${isActive ? "opacity-100" : "opacity-80 hover:opacity-100"}`}
       aria-label={`Reproducir opinión: ${testimonial.title}`}
       onClick={onSelect}
       onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(); } }}
@@ -81,7 +81,7 @@ function TestimonialCard({ testimonial, isActive, isPlaying, currentTime, durati
         <span className="relative grid size-[50px] shrink-0 place-items-center p-1.5">
           <span className="size-full rounded-full bg-[radial-gradient(circle_at_42%_30%,#f9a461_0_12%,#5f2c1d_38%,#140f10_72%)]" aria-hidden="true" />
           <svg className="pointer-events-none absolute inset-0 size-full -rotate-90" viewBox="0 0 50 50" aria-hidden="true">
-            <circle cx="25" cy="25" r="22" fill="none" stroke="#ffbe0a" strokeWidth="2" strokeLinecap="round" strokeDasharray={ringLength} strokeDashoffset={ringOffset} className="transition-[stroke-dashoffset] duration-100 ease-linear" />
+            <circle cx="25" cy="25" r="22" fill="none" stroke="#f7f7f7" strokeWidth="2" strokeLinecap="round" strokeDasharray={ringLength} strokeDashoffset={ringOffset} className="transition-[stroke-dashoffset] duration-100 ease-linear" />
           </svg>
         </span>
       </div>
@@ -140,7 +140,7 @@ export function TestimonialsCarousel() {
   const goTo = (delta: number) => selectTestimonial((activeIndex + delta + testimonials.length) % testimonials.length, isPlaying);
 
   return (
-    <div className="tbs-grid-dark tbs-testimonial-player flex h-[321px] flex-col gap-6 overflow-hidden rounded-[40px] border-[5px] border-white/20 p-2 backdrop-blur-[4px]">
+    <div className="tbs-grid-dark tbs-testimonial-player flex h-[321px] flex-col gap-6 overflow-hidden rounded-[24px] border border-white/15 p-2 backdrop-blur-[4px]">
       <audio
         ref={audioRef}
         src={testimonials[activeIndex].audioSrc}
@@ -168,7 +168,7 @@ export function TestimonialsCarousel() {
       </div>
       <div className="mx-auto flex h-16 items-center gap-6">
         <button type="button" aria-label="Opinión anterior" onClick={() => goTo(-1)} className="grid size-8 cursor-pointer place-items-center rounded-full bg-black/30 transition hover:bg-black/50"><SkipIcon direction="previous" /></button>
-        <button type="button" aria-label={isPlaying ? "Pausar opinión" : "Reproducir opinión"} onClick={() => selectTestimonial(activeIndex)} className="grid size-[52px] cursor-pointer place-items-center rounded-2xl border border-[#ffbe0a] bg-[#ffbe0a]/20 shadow-[0_0_4px_#ffbe0a]"><PlayIcon playing={isPlaying} /></button>
+        <button type="button" aria-label={isPlaying ? "Pausar opinión" : "Reproducir opinión"} onClick={() => selectTestimonial(activeIndex)} className="grid size-[52px] cursor-pointer place-items-center rounded-2xl border border-white/40 bg-white/10"><PlayIcon playing={isPlaying} /></button>
         <button type="button" aria-label="Siguiente opinión" onClick={() => goTo(1)} className="grid size-8 cursor-pointer place-items-center rounded-full bg-black/30 transition hover:bg-black/50"><SkipIcon direction="next" /></button>
       </div>
     </div>

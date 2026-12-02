@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 type HomeButtonVariant = "magenta" | "green" | "navigation" | "outline";
 
 const variants: Record<HomeButtonVariant, string> = {
-  magenta: "bg-tbs-magenta text-white",
+  magenta: "bg-tbs-magenta text-white transition-colors hover:bg-tbs-magenta-600",
   green: "bg-tbs-green-500 text-tbs-ink shadow-[0_0_3px_#11e07f]",
   navigation: "text-tbs-green-900",
   outline: "border-2 border-[#f7f7f7] text-[#f7f7f7]",

@@ -91,7 +91,7 @@ export function AppFooterSection({ showAppPromo = true }: AppFooterSectionProps)
     <>
       {showAppPromo && <section className="px-4 pt-20 xl:h-[965px] xl:px-10 xl:pt-[60px]">
         <div className="mx-auto max-w-[1200px] text-center">
-          <span className="inline-flex h-7 items-center rounded-full bg-[#e1ff3b] px-3 font-mono text-xs font-bold uppercase text-[#101012]">App gratis</span>
+          <span className="inline-flex font-space text-xs font-bold uppercase tracking-[0.16em] text-tbs-magenta">App gratis</span>
           <h2 className="mx-auto mt-9 max-w-[720px] font-space text-[32px] font-bold leading-[.92] tracking-[-1.2px] text-[#e6f0ff] xl:text-[66px] xl:leading-[56px]">
             Lo que necesitas para<br />entender cómo invertir,<br /><em className="font-playfair font-normal">en una sola app.</em>
           </h2>
@@ -105,7 +105,7 @@ export function AppFooterSection({ showAppPromo = true }: AppFooterSectionProps)
             </div>
           </div>
           <video
-            className="tbs-checkerboard mt-12 h-[300px] w-full rounded-[40px] object-cover xl:h-[459px]"
+            className="tbs-checkerboard mt-12 h-[300px] w-full rounded-[24px] object-cover xl:h-[459px]"
             controls
             playsInline
             preload="metadata"
