@@ -21,6 +21,10 @@ function createPrismaClient() {
     idleTimeout: 30,
     connectTimeout: 5_000,
     acquireTimeout: 8_000,
+    // MySQL 8 (caching_sha2_password) exige SSL o la clave RSA del servidor
+    // para la autenticación completa, que ocurre tras cada reinicio del
+    // servidor. Sin esto el pool no consigue conexión.
+    allowPublicKeyRetrieval: true,
   });
   return new PrismaClient({ adapter });
 }
