@@ -5,7 +5,7 @@ import { buildStoragePath, saveUpload } from "@/lib/storage";
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
-/** Uploads a product image to local disk and returns its public URL. */
+/** Uploads an admin image (product or blog) to local disk and returns its public URL. */
 export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) {
@@ -28,7 +28,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const path = buildStoragePath(file.name);
+    // Las imágenes del blog van a su propia carpeta; el resto, a la de productos.
+    const path = buildStoragePath(file.name, formData.get("carpeta") === "blog" ? "blog" : "products");
     const { url } = await saveUpload(await file.arrayBuffer(), path, file.type);
     return NextResponse.json({ url });
   } catch (err) {

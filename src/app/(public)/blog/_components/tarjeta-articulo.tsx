@@ -11,7 +11,7 @@ export function TarjetaArticulo({ articulo, destacada = false }: {
     <article className={destacada ? styles.destacada : styles.tarjeta}>
       <Link href={`/blog/${articulo.slug}`} className={styles.enlace}>
         <div className={styles.imagen} aria-hidden="true">
-          {articulo.portada && <Image src={articulo.portada} alt="" fill sizes="(min-width: 1280px) 580px, (min-width: 768px) 50vw, 100vw" className="object-cover" />}
+          {articulo.portada && <Image src={articulo.portada} alt="" fill unoptimized={!articulo.portada.startsWith("/")} sizes="(min-width: 1280px) 580px, (min-width: 768px) 50vw, 100vw" className="object-cover" />}
         </div>
         <div className={styles.textoTarjeta}>
           <h3>{articulo.titulo}</h3>

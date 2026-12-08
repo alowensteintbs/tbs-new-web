@@ -19,6 +19,7 @@ import path from "node:path";
 import sanitizeHtml from "sanitize-html";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { OPCIONES_HTML_BLOG, atributosEnlace, atributosYoutube, esNodoVacio, idYoutube } from "../src/lib/blog-html";
 
 const ORIGEN = "https://www.tradersbusinessschool.com";
 const CARPETA_MEDIA = path.join(process.cwd(), "public", "blog-media");
@@ -237,19 +238,6 @@ async function descargarImagenes(): Promise<Set<string>> {
 
 // ------------------------------------------------------------- limpieza de HTML
 
-function idYoutube(texto: string): string | null {
-  // Elementor guarda la URL en JSON con las barras escapadas (https:\/\/…).
-  return texto.replace(/\\\//g, "/").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1] ?? null;
-}
-
-const atributosYoutube = (id: string) => ({
-  src: `https://www.youtube-nocookie.com/embed/${id}`,
-  title: "Vídeo de YouTube",
-  allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture",
-  allowfullscreen: "",
-  loading: "lazy",
-});
-
 const iframeYoutube = (id: string) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}"></iframe>`;
 
 /**
@@ -286,20 +274,7 @@ function resolverWordpress(html: string): string {
  */
 function limpiarContenido(html: string, rutasArticulos: Map<string, string>): string {
   return sanitizeHtml(resolverWordpress(html), {
-    allowedTags: [
-      "div", "h2", "h3", "h4", "h5", "h6", "p", "br", "hr", "a", "strong", "b", "em", "i", "u", "s", "sup", "sub",
-      "ul", "ol", "li", "blockquote", "figure", "figcaption", "img", "iframe", "code", "pre",
-      "table", "thead", "tbody", "tfoot", "tr", "th", "td", "caption",
-    ],
-    allowedAttributes: {
-      a: ["href", "target", "rel"],
-      img: ["src", "alt", "width", "height", "loading", "decoding"],
-      iframe: ["src", "title", "allow", "allowfullscreen", "loading"],
-      th: ["colspan", "rowspan", "scope"],
-      td: ["colspan", "rowspan"],
-    },
-    allowedSchemes: ["http", "https", "mailto", "tel"],
-    allowedIframeHostnames: ["www.youtube-nocookie.com", "www.youtube.com", "player.vimeo.com"],
+    ...OPCIONES_HTML_BLOG,
     transformTags: {
       h1: "h2",
       div: (tagName, attribs) => {
@@ -336,31 +311,10 @@ function limpiarContenido(html: string, rutasArticulos: Map<string, string>): st
         } else if (ruta) {
           href = alDominioPrincipal(href); // prueba./tbs. eran entornos de WordPress, no la web pública
         }
-        const externo = /^https?:/i.test(href) && !rutaInterna(href);
-        const nuevaPestana = attribs.target === "_blank" || attribs.target === "_new" || externo;
-        const rel = new Set((attribs.rel ?? "").split(/\s+/).filter(Boolean));
-        if (nuevaPestana) rel.add("noopener").add("noreferrer");
-        return {
-          tagName,
-          attribs: {
-            href,
-            ...(nuevaPestana ? { target: "_blank" } : {}),
-            ...(rel.size ? { rel: [...rel].join(" ") } : {}),
-          },
-        };
+        return { tagName, attribs: atributosEnlace(href, attribs, (h) => !!rutaInterna(h)) };
       },
     },
-    // `frame.tag` es la etiqueta original: un widget de vídeo llega como "div" con src.
-    // Fuera contenedores/párrafos vacíos (WordPress deja muchos) e imágenes sin src.
-    exclusiveFilter: (frame) =>
-      (frame.tag === "img" && !frame.attribs.src) ||
-      (frame.tag === "iframe" && !frame.attribs.src) ||
-      (!frame.attribs.src &&
-        ["div", "p", "a", "strong", "b", "em", "li", "figure", "h2", "h3", "h4"].includes(frame.tag) &&
-        !frame.text.trim() &&
-        !frame.mediaChildren.length),
-    // <noscript> repite las imágenes del lazy-load; los SVG solo traen iconos.
-    nonTextTags: ["script", "style", "textarea", "option", "noscript", "svg"],
+    exclusiveFilter: esNodoVacio,
   })
     .replace(/\n{3,}/g, "\n\n")
     .trim();

@@ -60,7 +60,7 @@ export default async function ArticuloPage({ params }: PageProps<"/blog/[slug]">
         datePublished: articulo.publicadoEn,
         dateModified: articulo.actualizadoEn,
         mainEntityOfPage: `${base}/blog/${articulo.slug}`,
-        ...(articulo.portada && { image: `${base}${articulo.portada}` }),
+        ...(articulo.portada && { image: articulo.portada.startsWith("/") ? `${base}${articulo.portada}` : articulo.portada }),
         publisher: { "@type": "Organization", name: "Traders Business School", url: base },
       }} />
       <SiteHeader />
@@ -81,7 +81,8 @@ export default async function ArticuloPage({ params }: PageProps<"/blog/[slug]">
             </div>
             {articulo.portada && (
               <div className={articuloStyles.portada}>
-                <Image src={articulo.portada} alt={articulo.portadaAlt ?? ""} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+                {/* Las portadas que no se pudieron copiar siguen en WordPress: sin optimizar para no exigir remotePatterns. */}
+                <Image src={articulo.portada} alt={articulo.portadaAlt ?? ""} fill priority unoptimized={!articulo.portada.startsWith("/")} sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
               </div>
             )}
           </header>
