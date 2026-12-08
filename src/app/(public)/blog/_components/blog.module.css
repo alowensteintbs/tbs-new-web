@@ -17,17 +17,17 @@
 .destacada:hover { border-color: rgb(255 255 255 / 40%); }
 .enlace { display: flex; flex-direction: column; height: 100%; }
 .enlace:focus-visible, .filtros a:focus-visible, .migas a:focus-visible, .destacados:focus-visible, .filtrosMoviles summary:focus-visible { outline: 2px solid var(--blog-magenta); outline-offset: 4px; }
-.imagen { position: relative; height: 280px; flex-shrink: 0; border-radius: 12px; background-color: #e4e4e7; }
+.imagen { position: relative; height: 280px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background-color: #e4e4e7; }
 .destacada .imagen { position: absolute; inset: 0; height: 100%; border-radius: 0; background-color: #29282e; }
 .destacada .imagen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 47.48%, #17161a 100%); }
 .textoTarjeta { display: flex; flex: 1; flex-direction: column; }
 .textoTarjeta h3 { font-size: 22px; font-weight: 700; line-height: 26px; letter-spacing: -.02em; }
-.textoTarjeta p { margin-top: 6px; font-size: 15px; line-height: 22px; color: #52525b; }
+.textoTarjeta p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 6px; font-size: 15px; line-height: 22px; color: #52525b; }
 .leer { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 12px; padding-top: 12px; font-family: var(--font-space-grotesk), sans-serif; font-size: 14px; font-weight: 700; }
 .leer span { font-size: 18px; transition: transform .2s; }
 .enlace:hover .leer span { transform: translateX(4px); }
 .destacada .textoTarjeta { position: absolute; inset: auto 20px 20px; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; color: #f4f4f5; }
-.destacada h3 { font-family: var(--font-space-grotesk), sans-serif; font-size: 22px; line-height: 24px; }
+.destacada h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-family: var(--font-space-grotesk), sans-serif; font-size: 22px; line-height: 24px; }
 .destacada .leer { margin: 0; padding: 0; white-space: nowrap; color: var(--blog-magenta); }
 .catalogo { position: relative; z-index: 1; border-radius: 20px; background: #fff; padding: 120px 40px; color: var(--blog-ink); scroll-margin-top: 110px; }
 .barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px; border-radius: 16px; background: var(--blog-claro); margin-bottom: 42px; }
@@ -47,8 +47,14 @@
 .tarjeta .leer { margin-top: auto; }
 .tarjeta .textoTarjeta p { margin-bottom: 12px; }
 .vacio { padding-block: 80px; text-align: center; }
+.paginacion { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-top: 48px; font-family: var(--font-space-grotesk), sans-serif; font-size: 14px; font-weight: 700; }
+.paginacion > span:not([aria-hidden]) { color: #71717a; }
+.paginacion a { justify-self: start; border: 1px solid rgb(31 30 35 / 10%); border-radius: 999px; padding: 10px 18px; transition: border-color .2s; }
+.paginacion a[rel="next"] { justify-self: end; }
+.paginacion a:hover { border-color: var(--blog-ink); }
+.paginacion a:focus-visible { outline: 2px solid var(--blog-magenta); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  .destacada, .filtros a, .tarjeta, .leer span { transition: none; }
+  .destacada, .filtros a, .tarjeta, .leer span, .paginacion a { transition: none; }
 }
 @media (max-width: 1279px) {
   .hero { padding: 150px 24px 64px; }

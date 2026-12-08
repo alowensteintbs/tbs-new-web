@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test tests/*.test.mjs",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "blog:importar": "tsx scripts/importar-blog-wordpress.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -41,9 +42,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
+    "sanitize-html": "^2.18.2",
     "tailwindcss": "^4",
     "tsx": "^4.22.4",
     "typescript": "^5"

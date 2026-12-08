@@ -49,3 +49,6 @@ next-env.d.ts
 # Figma source cache (raw node tree + asset manifest, keyed by version)
 /.figma-cache
 /public/uploads
+
+# Exportación de WordPress para importar el blog (npm run blog:importar)
+/.import

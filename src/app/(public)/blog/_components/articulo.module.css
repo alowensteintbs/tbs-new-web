@@ -1,0 +1,62 @@
+/* Página de artículo. Se renderiza dentro de `.blog` (blog.module.css), que define las variables de color. */
+.columna { width: min(100%, 760px); margin-inline: auto; }
+.cabecera { padding: 180px 40px 64px; }
+.migas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-family: var(--font-space-grotesk), sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.migas a { color: var(--blog-magenta); }
+.migas a:hover { color: #f4f4f5; }
+.migas span { color: #71717a; }
+.cabecera h1 { font-family: var(--font-space-grotesk), sans-serif; font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -2px; color: #f7f7f7; text-wrap: balance; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; font-size: 15px; color: #a1a1aa; }
+.portada { position: relative; width: min(100%, 1200px); aspect-ratio: 16 / 9; margin: 48px auto 0; border-radius: 16px; overflow: hidden; background: #29282e; }
+.migas a:focus-visible, .contenido a:focus-visible { outline: 2px solid var(--blog-magenta); outline-offset: 4px; }
+
+.cuerpo { position: relative; z-index: 1; border-radius: 20px; background: #fff; padding: 96px 40px 120px; color: var(--blog-ink); }
+
+/* HTML importado de WordPress: solo selectores de elemento bajo `.contenido`. */
+.contenido { font-size: 18px; line-height: 1.7; color: #52525b; overflow-wrap: break-word; }
+.contenido > :first-child, .contenido div:first-child > :first-child { margin-top: 0; }
+.contenido h2, .contenido h3, .contenido h4, .contenido h5, .contenido h6 { font-family: var(--font-space-grotesk), sans-serif; font-weight: 700; color: var(--blog-ink); letter-spacing: -.02em; scroll-margin-top: 120px; }
+.contenido h2 { margin-top: 56px; font-size: 34px; line-height: 1.1; }
+.contenido h3 { margin-top: 40px; font-size: 24px; line-height: 1.2; }
+.contenido h4, .contenido h5, .contenido h6 { margin-top: 32px; font-size: 19px; line-height: 1.25; }
+.contenido p, .contenido ul, .contenido ol, .contenido blockquote, .contenido figure, .contenido table, .contenido pre, .contenido iframe { margin-top: 20px; }
+.contenido ul, .contenido ol { padding-left: 24px; }
+.contenido ul { list-style: disc; }
+.contenido ol { list-style: decimal; }
+.contenido li + li { margin-top: 8px; }
+.contenido li::marker { color: var(--blog-magenta); }
+.contenido strong, .contenido b { color: var(--blog-ink); font-weight: 700; }
+.contenido a { color: var(--blog-ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--blog-magenta); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.contenido a:hover { color: var(--blog-magenta); }
+.contenido img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 12px; }
+.contenido figcaption { margin-top: 8px; font-size: 14px; color: #71717a; text-align: center; }
+.contenido blockquote { border-left: 3px solid var(--blog-magenta); padding: 4px 0 4px 20px; font-family: var(--font-playfair-display), serif; font-style: italic; font-size: 22px; color: var(--blog-ink); }
+.contenido hr { margin-block: 40px; border: 0; border-top: 1px solid rgb(31 30 35 / 10%); }
+.contenido iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 12px; background: #e4e4e7; }
+.contenido table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.contenido th, .contenido td { padding: 12px 14px; border: 1px solid rgb(31 30 35 / 10%); text-align: left; vertical-align: top; }
+.contenido th { background: var(--blog-claro); color: var(--blog-ink); font-weight: 700; }
+.contenido code { border-radius: 6px; background: var(--blog-claro); padding: 2px 6px; font-size: .9em; }
+.contenido pre { overflow-x: auto; border-radius: 12px; background: var(--blog-claro); padding: 16px; font-size: 14px; }
+.contenido pre code { padding: 0; background: none; }
+
+.relacionados { background: var(--blog-claro); padding: 120px 40px; color: var(--blog-ink); }
+.tituloRelacionados { margin-bottom: 40px; font-family: var(--font-space-grotesk), sans-serif; font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+
+@media (max-width: 1279px) {
+  .cabecera { padding: 140px 24px 48px; }
+  .cabecera h1 { font-size: 44px; letter-spacing: -1.5px; }
+  .cuerpo { padding: 64px 24px 80px; }
+  .relacionados { padding: 80px 24px; }
+}
+@media (max-width: 767px) {
+  .cabecera { padding: 120px 16px 32px; }
+  .cabecera h1 { font-size: 34px; letter-spacing: -1px; }
+  .portada { margin-top: 32px; border-radius: 12px; }
+  .cuerpo { padding: 40px 16px 64px; }
+  .relacionados { padding: 48px 16px; }
+  .contenido { font-size: 16px; }
+  .contenido h2 { margin-top: 40px; font-size: 26px; }
+  .contenido h3 { font-size: 20px; }
+  .tituloRelacionados { font-size: 34px; margin-bottom: 24px; }
+}

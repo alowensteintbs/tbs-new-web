@@ -432,3 +432,37 @@ model OfertaCheckoutPrice {
   @@unique([ofertaId, currencyId])
   @@index([currencyId])
 }
+
+/// Artículo del blog. Los importados desde WordPress guardan su `wpId` para
+/// que `npm run blog:importar` pueda volver a ejecutarse y actualizarlos.
+model BlogPost {
+  id             String         @id @default(cuid())
+  wpId           Int?           @unique
+  slug           String         @unique @db.VarChar(200)
+  title          String         @db.VarChar(300)
+  excerpt        String         @db.Text
+  content        String         @db.MediumText // HTML ya saneado
+  coverImage     String?        @db.VarChar(500)
+  coverAlt       String?        @db.VarChar(300)
+  seoTitle       String?        @db.VarChar(300)
+  seoDescription String?        @db.Text
+  published      Boolean        @default(true)
+  publishedAt    DateTime
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  categories     BlogCategory[]
+
+  @@index([published, publishedAt])
+}
+
+/// Categoría del blog (las 24 de WordPress, enlazadas por `wpId`).
+model BlogCategory {
+  id          String     @id @default(cuid())
+  wpId        Int?       @unique
+  name        String
+  slug        String     @unique
+  description String?    @db.Text
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  posts       BlogPost[]
+}
